@@ -942,3 +942,168 @@ h1.project-title {
 .perf-row, .project-meta, .home-title-text, .about-title, h1.project-title, .perf-year-head {
   text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
 }
+
+/* ============================================================
+   Gallery（制作ビジュアルの一覧）
+   ============================================================ */
+/* 縦長・横長が混ざるので、段組みで高さなりに詰める */
+.gallery-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  column-count: 3;
+  column-gap: 24px;
+}
+@media (max-width: 1100px) {
+  .gallery-grid { column-count: 2; }
+}
+@media (max-width: 560px) {
+  .gallery-grid { column-count: 1; }
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 28px;
+}
+
+.gallery-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.gallery-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #111;
+}
+.gallery-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Project 一覧と同じく、通常はモノクロ＋縦線スクリーン、ホバーで色が戻る */
+  filter: grayscale(1) contrast(1.15) brightness(0.8);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
+}
+.gallery-card:hover .gallery-media img,
+.gallery-card:focus-visible .gallery-media img,
+.gallery-card.is-active .gallery-media img {
+  filter: none;
+  transform: scale(1.02);
+}
+.gallery-card:hover .image-overlay::before,
+.gallery-card:focus-visible .image-overlay::before,
+.gallery-card.is-active .image-overlay::before {
+  opacity: 0;
+}
+
+.gallery-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
+}
+
+.gallery-meta,
+.lightbox-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 10px;
+  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
+}
+.gallery-title {
+  font-family: var(--f-display);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.gallery-card:hover .gallery-title,
+.gallery-card.is-active .gallery-title {
+  color: var(--acid);
+}
+
+/* ---- Lightbox ---- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 72px;
+  background: rgba(8, 8, 8, 0.97);
+  color: var(--paper);
+  animation: lightbox-in 0.25s ease;
+}
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+.lightbox-media {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  max-height: calc(100dvh - 160px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.lightbox-link {
+  color: var(--paper);
+  font-family: var(--f-display);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.lightbox-link:hover {
+  color: var(--acid);
+}
+
+.lightbox-btn {
+  position: absolute;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font-family: var(--f-display);
+  font-size: 22px;
+  line-height: 1;
+  padding: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+  color: var(--acid);
+  outline: none;
+}
+.lightbox-close { top: 16px; right: 20px; font-size: 28px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 768px) {
+  .lightbox { padding: 56px 12px 72px; }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 14px; transform: none; }
+  .lightbox-prev { left: 12px; }
+  .lightbox-next { right: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox { animation: none; }
+}
