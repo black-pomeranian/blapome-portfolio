@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ProjectGrid from './ProjectGrid';
+import { GalleryGrid } from './Gallery';
 import { performanceData } from './Performance';
 
 // ホームに載せる最新の出演（年をまたいで新しい順に）
@@ -62,6 +63,12 @@ const HomePage = () => {
         <section className="home-section" aria-labelledby="home-project">
           <SectionHead id="home-project" title="Project" to="/project" linkLabel="All projects" />
           <ProjectGrid limit={4} fullWidth />
+        </section>
+
+        {/* ギャラリー */}
+        <section className="home-section" aria-labelledby="home-gallery">
+          <SectionHead id="home-gallery" title="Gallery" to="/gallery" linkLabel="All visuals" />
+          <GalleryGrid limit={6} />
         </section>
 
         {/* パフォーマンス */}

@@ -29,7 +29,7 @@ function GalleryItem({ item, onOpen, itemRef }) {
   );
 }
 
-function Lightbox({ index, onClose, onMove }) {
+function Lightbox({ items, index, onClose, onMove }) {
   const item = items[index];
   const closeRef = useRef(null);
   const touchX = useRef(null);
@@ -94,7 +94,10 @@ function Lightbox({ index, onClose, onMove }) {
   );
 }
 
-function Gallery() {
+// ギャラリーの一覧＋拡大表示（Gallery ページとホームのダイジェストで共用）
+// limit を渡すと先頭（最新）から指定件数だけ表示する
+export function GalleryGrid({ limit }) {
+  const shown = limit ? items.slice(0, limit) : items;
   const [openIndex, setOpenIndex] = useState(null);
   const itemRefs = useRef([]);
   const lastOpener = useRef(null);
@@ -132,7 +135,7 @@ function Gallery() {
       observer.disconnect();
       if (centerObserver) centerObserver.disconnect();
     };
-  }, []);
+  }, [shown.length]);
 
   const open = (i) => {
     lastOpener.current = document.activeElement;
@@ -142,20 +145,29 @@ function Gallery() {
     setOpenIndex(null);
     if (lastOpener.current && lastOpener.current.focus) lastOpener.current.focus();
   }, []);
+  const count = shown.length;
   const move = useCallback((step) => {
-    setOpenIndex((i) => (i === null ? i : (i + step + items.length) % items.length));
-  }, []);
+    setOpenIndex((i) => (i === null ? i : (i + step + count) % count));
+  }, [count]);
 
+  return (
+    <>
+      <ul className="gallery-grid">
+        {shown.map((item, i) => (
+          <GalleryItem key={item.src} item={item} onOpen={() => open(i)} itemRef={(el) => (itemRefs.current[i] = el)} />
+        ))}
+      </ul>
+      {openIndex !== null && <Lightbox items={shown} index={openIndex} onClose={close} onMove={move} />}
+    </>
+  );
+}
+
+function Gallery() {
   return (
     <main className="container gallery">
       {/* 視覚には表示されないページ見出し（検索エンジン・AI・スクリーンリーダー向け） */}
       <h1 className="visually-hidden">Gallery — Black Pomeranian のビジュアルワーク（フライヤー・ジャケット・グラフィック・映像）</h1>
-      <ul className="gallery-grid">
-        {items.map((item, i) => (
-          <GalleryItem key={item.src} item={item} onOpen={() => open(i)} itemRef={(el) => (itemRefs.current[i] = el)} />
-        ))}
-      </ul>
-      {openIndex !== null && <Lightbox index={openIndex} onClose={close} onMove={move} />}
+      <GalleryGrid />
     </main>
   );
 }
