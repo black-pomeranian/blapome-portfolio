@@ -38,6 +38,9 @@ const Header = () => {
             <NavLink to="/project" className="header-link" onClick={() => setIsNavExpanded(false)}>Project</NavLink> 
           </li>
           <li>
+            <NavLink to="/gallery" className="header-link" onClick={() => setIsNavExpanded(false)}>Gallery</NavLink>
+          </li>
+          <li>
             <NavLink to="/performance" className="header-link" onClick={() => setIsNavExpanded(false)}>Performance</NavLink>
           </li>
         </ul>
