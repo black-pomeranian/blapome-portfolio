@@ -1,5 +1,7 @@
 [
     {
+        "id": "r108-flyer-1",
+        "category": "Flyer",
         "type": "image",
         "src": "/images/r108/r108_flyer_1203_1.png",
         "width": 1080,
@@ -10,6 +12,8 @@
         "project": "/Project/r108"
     },
     {
+        "id": "r108-flyer-motion",
+        "category": "Motion",
         "type": "video",
         "src": "/images/r108/r108_flyer_1203.mp4",
         "poster": "/images/r108/r108_flyer_1203_2.png",
@@ -21,6 +25,8 @@
         "project": "/Project/r108"
     },
     {
+        "id": "alterego",
+        "category": "Artwork",
         "type": "image",
         "src": "/images/ALTerEGO/front.png",
         "width": 1280,
@@ -31,6 +37,8 @@
         "project": "/Project/AlterEgo"
     },
     {
+        "id": "spanditur-1",
+        "category": "Artwork",
         "type": "image",
         "src": "/images/spanditur/spanditur_1.png",
         "width": 1919,
@@ -41,6 +49,8 @@
         "project": "/Project/Spanditur"
     },
     {
+        "id": "r108-invitation",
+        "category": "Flyer",
         "type": "image",
         "src": "/images/r108/invitation_1203.png",
         "width": 1080,
@@ -51,6 +61,8 @@
         "project": "/Project/r108"
     },
     {
+        "id": "sticker-dither",
+        "category": "Artwork",
         "type": "image",
         "src": "/images/Sticker/Sticker_dither.png",
         "width": 1280,
@@ -61,6 +73,8 @@
         "project": "/Project/Sticker"
     },
     {
+        "id": "en-graphic",
+        "category": "Flyer",
         "type": "image",
         "src": "/images/EN/EN_graphic.png",
         "width": 596,
@@ -71,6 +85,8 @@
         "project": "/Project/EN"
     },
     {
+        "id": "fff-reel",
+        "category": "Motion",
         "type": "video",
         "src": "/images/FFF_Reel/reel.mp4",
         "poster": "/images/FFF_Reel/KV.png",
@@ -82,6 +98,8 @@
         "project": "/Project/FFF_Reel"
     },
     {
+        "id": "spanditur-2",
+        "category": "Artwork",
         "type": "image",
         "src": "/images/spanditur/spanditur_2.png",
         "width": 1918,
@@ -92,6 +110,8 @@
         "project": "/Project/Spanditur"
     },
     {
+        "id": "r108-flyer-3",
+        "category": "Flyer",
         "type": "image",
         "src": "/images/r108/r108_flyer_1203_3.png",
         "width": 1080,
@@ -102,6 +122,8 @@
         "project": "/Project/r108"
     },
     {
+        "id": "en-sticker",
+        "category": "Artwork",
         "type": "image",
         "src": "/images/EN/EN_sticker.jpg",
         "width": 1215,
@@ -112,6 +134,8 @@
         "project": "/Project/EN"
     },
     {
+        "id": "sticker-desk",
+        "category": "Artwork",
         "type": "image",
         "src": "/images/Sticker/Sticker_desk.jpg",
         "width": 960,
@@ -122,6 +146,8 @@
         "project": "/Project/Sticker"
     },
     {
+        "id": "spanditur-3",
+        "category": "Artwork",
         "type": "image",
         "src": "/images/spanditur/spanditur_3.png",
         "width": 1916,
