@@ -1,52 +1,174 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import ProjectGrid from './ProjectGrid';
 import { performanceData } from './Performance';
 import projectsData from '../projects.json';
-
-// ヒーローに並べるプロジェクト名（新しい順に2行分）
-const heroProjects = projectsData.slice(0, 10);
 
 // ホームに載せる最新の出演（年をまたいで新しい順に）
 const latestShows = performanceData
   .flatMap((y) => y.achievements.filter((a) => typeof a === 'object').map((a) => ({ ...a, year: y.year })))
-  .slice(0, 6);
+  .slice(0, 8);
 
-const SectionHead = ({ id, title, to, linkLabel }) => (
-  <div className="home-section-head">
-    <h2 id={id}>{title}</h2>
-    <Link to={to} className="home-more">{linkLabel} →</Link>
+const featured = projectsData.slice(0, 4).map((p) => ({ ...p, src: `${process.env.PUBLIC_URL}${p.src}` }));
+
+/* 行の右端に置く小さな記号（幾何学図形） */
+const Mark = ({ kind }) => {
+  const shapes = {
+    project: (
+      <>
+        <circle cx="12" cy="8" r="7" />
+        <rect x="3" y="19" width="18" height="3" />
+      </>
+    ),
+    about: (
+      <>
+        <circle cx="7" cy="7" r="5" />
+        <circle cx="17" cy="7" r="5" />
+        <circle cx="7" cy="17" r="5" />
+        <circle cx="17" cy="17" r="5" />
+      </>
+    ),
+    performance: (
+      <>
+        <rect x="2" y="3" width="9" height="18" />
+        <path d="M13 3 A9 9 0 0 1 13 21 Z" />
+      </>
+    ),
+    contact: (
+      <>
+        <rect x="3" y="2" width="18" height="3" />
+        <circle cx="12" cy="15" r="7" />
+      </>
+    ),
+  };
+  return (
+    <svg className="acc-mark" viewBox="0 0 24 24" aria-hidden="true">
+      {shapes[kind]}
+    </svg>
+  );
+};
+
+/* ヒーロー右上の大きなアスタリスク */
+const Asterisk = () => (
+  <svg className="hero-mark" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="currentColor">
+      <rect x="45" y="0" width="10" height="100" />
+      <rect x="0" y="45" width="100" height="10" />
+      <rect x="45" y="0" width="10" height="100" transform="rotate(45 50 50)" />
+      <rect x="45" y="0" width="10" height="100" transform="rotate(-45 50 50)" />
+    </g>
+  </svg>
+);
+
+const ProjectPanel = () => (
+  <div className="panel-works">
+    {featured.map(({ src, alt, title, url }, i) => (
+      <Link key={url} to={url} className={`work work-${i + 1}`}>
+        <img src={src} alt={alt} loading="lazy" />
+        <span className="work-title">{title}</span>
+      </Link>
+    ))}
+    <Link to="/project" className="panel-more work-more">All projects →</Link>
   </div>
 );
 
+const AboutPanel = () => (
+  <div className="panel-about">
+    <p className="about-lead" lang="ja">
+      Black Pomeranian は、認知科学の研究、プログラミングの経験、クラブカルチャーからの影響を基盤に活動するプログラマ / VJ / DJ。
+      インスタレーションを中心に、視覚に関わるものを横断的に制作している。
+    </p>
+    <div className="about-cols">
+      <div className="about-col">
+        <h3>Installation / Web / Game</h3>
+        <p lang="ja">
+          インスタレーションを中心に、ゲーム、Web、AI、VR、映像など、視覚に関連するものを横断的に制作。
+          コードを中心としつつも、3DCG、実写、生成AIなどあらゆるツールを使用。
+        </p>
+      </div>
+      <div className="about-col">
+        <h3>VJ</h3>
+        <p lang="ja">
+          自作のVJソフトを用いて都内のアンダーグラウンドなクラブやライブハウスで活動。
+          音響解析の結果をその場で映像に反映するリアルタイムレンダリングの手法を主に用いている。
+        </p>
+      </div>
+      <div className="about-col">
+        <h3>DJ</h3>
+        <p lang="ja">
+          暗く反復的なテクノの影響を強く受けつつも、ベースミュージックやレフトフィールド、ハウスなどジャンルレスにミックス。
+        </p>
+        <Link to="/about" className="panel-more">Profile →</Link>
+      </div>
+    </div>
+  </div>
+);
+
+const PerformancePanel = () => (
+  <div className="panel-perf">
+    <ul className="perf-list">
+      {latestShows.map(({ role, date, title, location, year }, i) => (
+        <li key={i} className="perf-row">
+          <time className="perf-date" dateTime={`${year}-${date.replace('.', '-')}`}>{year}.{date}</time>
+          <span className="perf-role">{role}</span>
+          <span className="perf-title">{title}</span>
+          <span className="perf-venue">{location}</span>
+        </li>
+      ))}
+    </ul>
+    <Link to="/performance" className="panel-more">All shows →</Link>
+  </div>
+);
+
+const contacts = [
+  { label: 'Instagram', value: '@_black_pomeranian', href: 'https://www.instagram.com/_black_pomeranian/' },
+  { label: 'GitHub', value: 'black-pomeranian', href: 'https://github.com/black-pomeranian' },
+  { label: 'Mail', value: 'info@black-pomeranian.com', href: 'mailto:info@black-pomeranian.com' },
+];
+
+const ContactPanel = () => (
+  <address className="panel-contact">
+    {contacts.map(({ label, value, href }) => (
+      <a
+        key={label}
+        href={href}
+        className="contact-cell"
+        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        <span className="contact-label">{label}</span>
+        <span className="contact-value">{value}</span>
+      </a>
+    ))}
+  </address>
+);
+
+const sections = [
+  { id: 'project', label: 'Project', Panel: ProjectPanel },
+  { id: 'about', label: 'About', Panel: AboutPanel },
+  { id: 'performance', label: 'Performance', Panel: PerformancePanel },
+  { id: 'contact', label: 'Contact', Panel: ContactPanel },
+];
+
 const HomePage = () => {
+  const [open, setOpen] = useState(null);
+
   return (
     <main className="home">
-      {/* ヒーロー：小さな本文 → 帯状にハイライトした名前 → 幅いっぱいに散らしたプロジェクト名 → 小さな本文 */}
-      <section className="home-hero">
-        <p className="hero-note" lang="en" aria-hidden="true">
-          Based on research in cognitive science, programming experience, and influence from club culture.
-          Installations, games, web, AI, VR and video. As a VJ, performing at underground clubs and live houses in Tokyo
-          with self-made software that turns audio analysis into real-time rendered visuals.
+      {/* ヒーロー：左上に肩書き、右上に記号、下にステートメント。どれかの行を開くと畳まれる */}
+      <section className={`home-hero ${open ? 'is-collapsed' : ''}`} aria-hidden={open ? true : undefined}>
+        <div className="hero-tags">
+          <h1 className="hero-name">Black Pomeranian:</h1>
+          <ul>
+            <li>VJ / Visual system</li>
+            <li>Installation</li>
+            <li>Web / Game / AI</li>
+            <li>DJ</li>
+          </ul>
+        </div>
+        <Asterisk />
+        <p className="hero-statement">
+          Code, sound &amp; light —<br />
+          real-time visuals for clubs, installations and the web
         </p>
-
-        <h1 className="hero-title">
-          <span className="hl">Black Pomeranian</span>
-        </h1>
-
-        <ul className="hero-names" aria-label="Projects">
-          {heroProjects.map(({ title, url }) => (
-            <li key={url}>
-              <Link to={url} className="hl">{title}</Link>
-            </li>
-          ))}
-        </ul>
-
-        <p className="hero-note" lang="ja">
-          プログラマ / VJ / DJ。認知科学の研究、プログラミングの経験、クラブカルチャーからの影響を基盤に活動を行う。
-          インスタレーションを中心に、ゲーム、Web、AI、VR、映像など、視覚に関連するものを横断的に制作。
-        </p>
-
         {/* 視覚には表示されないが、検索エンジン・AI・スクリーンリーダーに人物概要を伝える */}
         <p className="visually-hidden">
           Black Pomeranian（ブラックポメラニアン）は東京拠点のVJ / DJ / クリエイティブプログラマー。
@@ -55,53 +177,29 @@ const HomePage = () => {
         </p>
       </section>
 
-      <div className="home-body">
-        {/* プロフィール */}
-        <section className="home-section" aria-labelledby="home-about">
-          <SectionHead id="home-about" title="About" to="/about" linkLabel="Profile" />
-          <div className="home-about">
-            <img
-              src={`${process.env.PUBLIC_URL}/images/profile.png`}
-              alt="VJ・DJ・クリエイティブプログラマー Black Pomeranian（ブラックポメラニアン）のプロフィール写真"
-              className="home-about-img"
-              loading="lazy"
-            />
-            <div>
-              <p className="home-about-role">Programmer / VJ / DJ</p>
-              <p className="profile-jp" lang="ja">
-                認知科学の研究、プログラミングの経験、クラブカルチャーからの影響を基盤に活動を行う。
-                インスタレーションを中心に、ゲーム、Web、AI、VR、映像など、視覚に関連するものを横断的に制作。
-                VJとしては、自作のVJソフトを用いて都内のアンダーグラウンドなクラブやライブハウスで活動。
-              </p>
-              <p className="profile-en" lang="en">
-                Based on research in cognitive science, programming experience, and influence from club culture.
-                As a VJ, I perform at underground clubs and live houses in Tokyo using my own VJ software.
-              </p>
+      {/* 開閉する行 */}
+      {sections.map(({ id, label, Panel }) => {
+        const isOpen = open === id;
+        return (
+          <section key={id} className={`acc ${isOpen ? 'is-open' : ''}`}>
+            <h2 className="acc-head">
+              <button
+                type="button"
+                className="acc-row"
+                aria-expanded={isOpen}
+                aria-controls={`panel-${id}`}
+                onClick={() => setOpen(isOpen ? null : id)}
+              >
+                <span className="acc-label">{label}</span>
+                <Mark kind={id} />
+              </button>
+            </h2>
+            <div id={`panel-${id}`} className="acc-panel" hidden={!isOpen}>
+              <Panel />
             </div>
-          </div>
-        </section>
-
-        {/* プロジェクト */}
-        <section className="home-section" aria-labelledby="home-project">
-          <SectionHead id="home-project" title="Project" to="/project" linkLabel="All projects" />
-          <ProjectGrid limit={4} fullWidth />
-        </section>
-
-        {/* パフォーマンス */}
-        <section className="home-section" aria-labelledby="home-performance">
-          <SectionHead id="home-performance" title="Performance" to="/performance" linkLabel="All shows" />
-          <ul className="perf-list">
-            {latestShows.map(({ role, date, title, location, year }, i) => (
-              <li key={i} className="perf-row">
-                <time className="perf-date" dateTime={`${year}-${date.replace('.', '-')}`}>{year}.{date}</time>
-                <span className="perf-role">{role}</span>
-                <span className="perf-title">{title}</span>
-                <span className="perf-venue">{location}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+          </section>
+        );
+      })}
     </main>
   );
 };

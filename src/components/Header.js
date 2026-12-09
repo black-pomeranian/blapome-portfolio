@@ -42,20 +42,6 @@ const Header = () => {
         </nav>
       </header>
 
-      {/* 画面の角に置く細い十字線と座標（装飾） */}
-      <div className="frame-deco" aria-hidden="true">
-        <div className="cross cross-tr">
-          <span className="cross-v" />
-          <span className="cross-h" />
-          <span className="cross-coord">35° 41' 22.2" N 139° 41' 30.1" E</span>
-        </div>
-        <div className="cross cross-bl">
-          <span className="cross-v" />
-          <span className="cross-h" />
-          <span className="cross-coord">35° 41' 22.2" N 139° 41' 30.1" E</span>
-        </div>
-      </div>
-
       {/* 下の帯：Contact のリンクが右から左へ流れる */}
       <footer className="band band-bottom">
         <div className="marquee">

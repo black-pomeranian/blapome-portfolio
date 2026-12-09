@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from "r
 import "./App.css";
 import Header from "./components/Header";
 import NoHeaderLayout from "./components/NoHeaderLayout"; // 新しいレイアウトコンポーネントをインポート
-import P5Background from "./components/P5Background";
 
 import HomePage from "./components/HomePage";
 import Project from "./components/Project";
@@ -32,24 +31,19 @@ import VJSystemv2 from "./components/Project/VJSystemv2";
 import GenerativeClock from "./components/Project/GenerativeClock";
 import GenerativeClockPage from "./components/Project/GenerativeClock/ClockPage";
 
-// 時計ページは独自の背景を描くので、サイト共通の背景は止める
-const SiteBackground = () => {
+// 全画面のサブページ（時計・ゲーム）以外は、罫線の枠の中に内容を収める
+const Frame = ({ children }) => {
   const { pathname } = useLocation();
-  if (pathname.startsWith("/Project/GenerativeClock/clock")) return null;
-  // 背景の線にベールをかけ、全ページ黒とグレーのトーンにそろえる
-  return (
-    <>
-      <P5Background />
-      <div className="bg-veil" aria-hidden="true" />
-    </>
-  );
+  const fullscreen = pathname.startsWith("/Project/GenerativeClock/clock") || pathname.startsWith("/Project/DreamFootball/game");
+  if (fullscreen) return children;
+  return <div className="frame">{children}</div>;
 };
 
 function App() {
   return (
     <Router>
       <div className="App ">
-        <SiteBackground />
+        <Frame>
         <Routes>
           <Route path="/" element={<><Header /><HomePage /></>} />
           <Route path="/about" element={<><Header /><About /></>} />
@@ -81,6 +75,7 @@ function App() {
           <Route path="/Project/Portfolio2" element={<><Header /><Portfolio2 /></>}  />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Frame>
       </div>
     </Router>
   );
