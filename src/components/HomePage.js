@@ -2,6 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import ProjectGrid from './ProjectGrid';
 import { performanceData } from './Performance';
+import projectsData from '../projects.json';
+
+// ヒーローに並べるプロジェクト名（新しい順に2行分）
+const heroProjects = projectsData.slice(0, 10);
 
 // ホームに載せる最新の出演（年をまたいで新しい順に）
 const latestShows = performanceData
@@ -18,12 +22,31 @@ const SectionHead = ({ id, title, to, linkLabel }) => (
 const HomePage = () => {
   return (
     <main className="home">
-      {/* ヒーロー */}
+      {/* ヒーロー：小さな本文 → 帯状にハイライトした名前 → 幅いっぱいに散らしたプロジェクト名 → 小さな本文 */}
       <section className="home-hero">
-        {/* h1のブラウザ既定スタイル（margin, font-weight）を打ち消し、従来のspanと同一の見た目を維持 */}
-        <h1 className="home-title-text" style={{ margin: 0, fontWeight: 400 }}>
-          Black Pomeranian
+        <p className="hero-note" lang="en" aria-hidden="true">
+          Based on research in cognitive science, programming experience, and influence from club culture.
+          Installations, games, web, AI, VR and video. As a VJ, performing at underground clubs and live houses in Tokyo
+          with self-made software that turns audio analysis into real-time rendered visuals.
+        </p>
+
+        <h1 className="hero-title">
+          <span className="hl">Black Pomeranian</span>
         </h1>
+
+        <ul className="hero-names" aria-label="Projects">
+          {heroProjects.map(({ title, url }) => (
+            <li key={url}>
+              <Link to={url} className="hl">{title}</Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className="hero-note" lang="ja">
+          プログラマ / VJ / DJ。認知科学の研究、プログラミングの経験、クラブカルチャーからの影響を基盤に活動を行う。
+          インスタレーションを中心に、ゲーム、Web、AI、VR、映像など、視覚に関連するものを横断的に制作。
+        </p>
+
         {/* 視覚には表示されないが、検索エンジン・AI・スクリーンリーダーに人物概要を伝える */}
         <p className="visually-hidden">
           Black Pomeranian（ブラックポメラニアン）は東京拠点のVJ / DJ / クリエイティブプログラマー。

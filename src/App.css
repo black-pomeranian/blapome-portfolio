@@ -119,79 +119,68 @@ a {
 }
 
 /* ============================================================
-   Header
+   Bands（上下の黒い帯）
    ============================================================ */
-header .header-area {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 84px;
+:root {
+  --band-h: 34px;
+}
+
+.band {
   position: fixed;
-  z-index: 3;
-  background: linear-gradient(to bottom, rgba(8, 8, 8, 0.9), rgba(8, 8, 8, 0));
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: var(--band-h);
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
 }
 
-.separator-line {
-  flex-grow: 1;
-  height: 1px;
-  background-color: var(--paper);
-  opacity: 0.7;
-  margin: 0 24px;
+.band-top {
+  top: 0;
+  padding: 0 28px;
+  justify-content: space-between;
 }
 
-header .title {
+.band-bottom {
+  bottom: 0;
+  overflow: hidden;
+}
+
+.band-logo {
   text-decoration: none;
+  line-height: 1;
 }
 
-header .title h3,
 .header-title {
   font-family: var(--f-black);
   font-weight: 400;
-  font-size: 28px;
+  font-size: 17px;
   line-height: 1;
-  margin: 0 0 0 32px;
+  white-space: nowrap;
   color: var(--paper);
   transition: color 0.2s;
 }
-
-header .title:hover h3 {
+.band-logo:hover .header-title {
   color: var(--acid);
 }
 
-nav ul {
-  margin: 0;
-  padding: 0;
+/* メニュー：ロゴと一緒に帯の幅いっぱいへ均等に散らす */
+.band-nav {
+  display: contents;
 }
 
-nav ul li {
-  list-style: none;
-  display: inline-block;
-  margin-right: 32px;
-}
-
-nav ul li a,
 .header-link {
   font-family: var(--f-mono);
-  font-size: 17px;
+  font-size: 14px;
   letter-spacing: 0.02em;
   text-decoration: none;
   color: var(--paper);
   transition: color 0.2s;
 }
-
 .header-link:hover,
 .header-link.active {
-  color: var(--acid);
-}
-
-.nav-index {
-  color: var(--paper-faint);
-  margin-right: 6px;
-}
-
-.header-link.active .nav-index,
-.header-link:hover .nav-index {
   color: var(--acid);
 }
 
@@ -204,6 +193,7 @@ nav ul li a,
   padding: 10px 16px;
   border: 1px solid var(--paper);
   color: var(--paper);
+  font-size: 15px;
 }
 .project .header-link::after {
   content: "→";
@@ -215,132 +205,114 @@ nav ul li a,
   color: var(--ink);
 }
 
-.nav-toggle {
-  background: none;
-  display: none;
-  border: none;
-  box-shadow: none;
-  outline: none;
-  cursor: pointer;
-  margin-right: 28px;
+/* 下帯のマーキー（右から左へ流れる） */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.band-bottom:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.marquee-item {
+  font-family: var(--f-mono);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding-right: 96px;
+}
+.marquee-item a {
+  text-decoration: none;
+  color: var(--paper);
+  transition: color 0.2s;
+}
+.marquee-item a:hover {
+  color: var(--acid);
+}
+.marquee-head {
+  color: var(--acid);
+}
+.marquee-label {
+  margin-right: 14px;
 }
 
-.nav-toggle .bar {
-  display: block;
-  width: 24px;
-  height: 1.5px;
-  margin: 6px auto;
-  background-color: var(--paper);
-  transition: all 0.3s ease;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* 画面の角の十字線と座標（装飾） */
+.frame-deco {
+  position: fixed;
+  inset: var(--band-h) 0;
+  pointer-events: none;
+  /* 背景のベールより上、本文より下 */
+  z-index: -1;
+}
+.cross span {
+  position: absolute;
+  display: block;
+}
+.cross-v,
+.cross-h {
+  background: var(--paper);
+  opacity: 0.85;
+}
+.cross-coord {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--paper);
+  text-shadow: 0 0 4px rgba(8, 8, 8, 0.6);
+}
+
+/* 右上：上帯から降りる縦線と、右端から伸びる横線 */
+.cross-tr .cross-v { top: 0; right: 92px; width: 1px; height: 190px; }
+.cross-tr .cross-h { top: 140px; right: 0; width: 210px; height: 1px; }
+.cross-tr .cross-coord { top: 128px; right: 104px; }
+
+/* 左下：下帯から立ち上がる縦線と、左端から伸びる横線 */
+.cross-bl .cross-v { bottom: 0; left: 16px; width: 1px; height: 170px; }
+.cross-bl .cross-h { bottom: 56px; left: 0; width: 140px; height: 1px; }
+.cross-bl .cross-coord { bottom: 62px; left: 24px; }
 
 @media (max-width: 768px) {
-  .App {
-    font-size: 15px;
+  .band-top {
+    padding: 0 14px;
   }
-
-  header .title h3,
   .header-title {
-    font-size: 22px;
-    margin-left: 20px;
+    font-size: 14px;
   }
-
-  .separator-line {
-    margin: 0 16px;
-  }
-
-  .nav-toggle {
-    display: block;
-    z-index: 2;
-    margin-right: 20px;
-  }
-
-  .nav {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 100vw;
-    padding: 0 28px;
-    background: rgba(8, 8, 8, 0.97);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    z-index: 1;
-  }
-
-  .nav.expanded {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .nav ul {
-    list-style-type: none;
-    padding: 0;
-    width: 100%;
-  }
-
-  .nav li {
-    display: block;
-    padding: 18px 0;
-    width: 100%;
-    margin: 0;
-    border-bottom: 1px solid var(--hair);
-  }
-
-  .nav li a {
-    display: block;
-    font-family: var(--f-display);
-    font-size: 40px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    text-transform: none;
-  }
-
-  .nav li a .nav-index {
-    font-family: var(--f-mono);
+  .header-link,
+  .marquee-item {
     font-size: 12px;
-    letter-spacing: 0.02em;
-    vertical-align: super;
-    margin-right: 12px;
   }
-
-  .menu-icon.close {
-    position: relative;
-    display: block;
-    width: 26px;
-    height: 2px;
-    background-color: transparent;
-    cursor: pointer;
+  .marquee-item {
+    padding-right: 56px;
   }
-
-  .menu-icon.close::before,
-  .menu-icon.close::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 1.5px;
-    background-color: var(--paper);
-    top: 0;
-    left: 0;
-    transform-origin: center;
-  }
-
-  .menu-icon.close::before {
-    transform: rotate(45deg);
-  }
-
-  .menu-icon.close::after {
-    transform: rotate(-45deg);
-  }
-
-  .nav-toggle, .nav-toggle span, .menu-icon.close::before, .menu-icon.close::after {
-    transition: all 0.1s ease;
-  }
+  .cross-tr .cross-v { right: 40px; height: 120px; }
+  .cross-tr .cross-h { top: 88px; width: 120px; }
+  .cross-tr .cross-coord { display: none; }
+  .cross-bl .cross-v { height: 110px; }
+  .cross-bl .cross-h { width: 90px; bottom: 40px; }
+  .cross-bl .cross-coord { bottom: 46px; }
 }
 
 /* ============================================================
@@ -941,4 +913,130 @@ h1.project-title {
 .profile-jp, .profile-en, .descliption-jp, .descliption-en, .credit, .rubi,
 .perf-row, .project-meta, .home-title-text, .about-title, h1.project-title, .perf-year-head {
   text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
+}
+
+/* ============================================================
+   Poster layout（ハイライト帯・散らした文字）
+   ============================================================ */
+/* 文字の背後だけを塗るハイライト（参考ポスターの黄緑の帯を現在のアシッドグリーンで） */
+.hl {
+  display: inline;
+  background: var(--acid);
+  color: var(--ink);
+  padding: 0 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-decoration: none;
+  text-shadow: none;
+}
+a.hl {
+  transition: background 0.2s, color 0.2s;
+}
+a.hl:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.home-hero {
+  height: 100vh;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 4vw;
+  box-sizing: border-box;
+}
+
+.hero-note {
+  width: min(400px, 80vw);
+  margin: 0 auto;
+  font-family: var(--f-display);
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: justify;
+  color: var(--paper);
+  text-shadow: 0 0 4px rgba(8, 8, 8, 0.7);
+}
+.hero-note[lang="ja"] {
+  font-family: var(--f-jp);
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  margin: 44px 0 6px;
+  font-family: var(--f-black);
+  font-weight: 500;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1.05;
+}
+
+.hero-names {
+  list-style: none;
+  margin: 0 0 44px;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  row-gap: 4px;
+  column-gap: 28px;
+}
+.hero-names li {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(15px, 1.7vw, 24px);
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+/* セクション見出し：ハイライトの見出し ― 細い線 ― 右端のリンク */
+.home-section-head {
+  align-items: center;
+  border-bottom: none;
+  gap: 18px;
+}
+.home-section-head h2 {
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.05;
+  text-shadow: none;
+  background: var(--acid);
+  color: var(--ink);
+  padding: 0 0.18em;
+}
+.home-section-head::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: 1px;
+  background: var(--paper);
+  opacity: 0.85;
+}
+.home-more {
+  order: 2;
+  font-size: 13px;
+}
+
+/* 下帯に本文が隠れないよう余白を足す */
+.App > main,
+.home-body {
+  padding-bottom: calc(var(--band-h) + 80px);
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    padding: 0 16px;
+  }
+  .hero-note {
+    width: 100%;
+    font-size: 9px;
+  }
+  .hero-title {
+    margin-top: 32px;
+  }
+  .hero-names {
+    justify-content: center;
+    column-gap: 10px;
+    margin-bottom: 32px;
+  }
+  .hero-names li {
+    white-space: normal;
+  }
 }
