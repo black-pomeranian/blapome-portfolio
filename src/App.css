@@ -129,7 +129,7 @@ header .header-area {
   height: 84px;
   position: fixed;
   z-index: 3;
-  background: linear-gradient(to bottom, rgba(8, 8, 8, 0.9), rgba(8, 8, 8, 0));
+  background: var(--ink);
 }
 
 .separator-line {
@@ -383,7 +383,6 @@ nav ul li a,
   color: var(--paper);
   background: none;
   border: none;
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
   transition: color 0.2s;
 }
 
@@ -409,7 +408,9 @@ nav ul li a,
 }
 
 .home-hero {
-  height: 88vh;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -443,7 +444,6 @@ nav ul li a,
   line-height: 1;
   margin: 0;
   color: var(--paper);
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
 }
 
 .home-more {
@@ -452,7 +452,6 @@ nav ul li a,
   color: var(--paper);
   text-decoration: none;
   white-space: nowrap;
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
   transition: color 0.2s;
 }
 .home-more:hover {
@@ -476,7 +475,6 @@ nav ul li a,
   font-size: 15px;
   color: var(--paper);
   margin-bottom: 12px;
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
 }
 
 .home-section .perf-date {
@@ -485,7 +483,8 @@ nav ul li a,
 
 @media (max-width: 768px) {
   .home-hero {
-    height: 80vh;
+    height: 100vh;
+    height: 100svh;
   }
   .home-body {
     width: 100%;
@@ -501,6 +500,36 @@ nav ul li a,
   .home-section .perf-row {
     grid-template-columns: 84px 1fr;
   }
+}
+
+/* ヒーロー下部のスクロール案内 */
+.home-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  text-decoration: none;
+}
+.home-scroll-arrow {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  animation: home-scroll-bob 1.8s ease-in-out infinite;
+}
+@keyframes home-scroll-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-scroll-arrow { animation: none; }
 }
 
 /* 旧ホーム用（未使用だが互換のため残す） */
@@ -937,8 +966,3 @@ h1.project-title {
   color: var(--acid);
 }
 
-/* 背景が明るくなった分、本文の可読性を影で補う */
-.profile-jp, .profile-en, .descliption-jp, .descliption-en, .credit, .rubi,
-.perf-row, .project-meta, .home-title-text, .about-title, h1.project-title, .perf-year-head {
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
-}

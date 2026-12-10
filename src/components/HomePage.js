@@ -30,9 +30,14 @@ const HomePage = () => {
           自作VJソフトウェアによる音響解析×リアルタイムレンダリングの映像演出、
           インスタレーション・Web・ゲーム・AI・VRのインタラクティブ開発を行う。
         </p>
+        {/* 下にコンテンツがあることを示すスクロール案内 */}
+        <a href="#home-body" className="home-scroll" aria-label="下へスクロール">
+          <span>Scroll</span>
+          <span className="home-scroll-arrow" aria-hidden="true">↓</span>
+        </a>
       </section>
 
-      <div className="home-body">
+      <div className="home-body" id="home-body">
         {/* プロフィール */}
         <section className="home-section" aria-labelledby="home-about">
           <SectionHead id="home-about" title="About" to="/about" linkLabel="Profile" />
