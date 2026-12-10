@@ -1,8 +1,7 @@
-import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 import "./App.css";
 import Header from "./components/Header";
 import NoHeaderLayout from "./components/NoHeaderLayout"; // 新しいレイアウトコンポーネントをインポート
-import P5Background from "./components/P5Background";
 
 import HomePage from "./components/HomePage";
 import Project from "./components/Project";
@@ -32,24 +31,12 @@ import VJSystemv2 from "./components/Project/VJSystemv2";
 import GenerativeClock from "./components/Project/GenerativeClock";
 import GenerativeClockPage from "./components/Project/GenerativeClock/ClockPage";
 
-// 時計ページは独自の背景を描くので、サイト共通の背景は止める
-const SiteBackground = () => {
-  const { pathname } = useLocation();
-  if (pathname.startsWith("/Project/GenerativeClock/clock")) return null;
-  // 背景の線にベールをかけ、全ページ黒とグレーのトーンにそろえる
-  return (
-    <>
-      <P5Background />
-      <div className="bg-veil" aria-hidden="true" />
-    </>
-  );
-};
+// 背景はアーカイブ軸に合わせて無地の黒（p5の背景とベールは外した。P5Background.js は残してある）
 
 function App() {
   return (
     <Router>
       <div className="App ">
-        <SiteBackground />
         <Routes>
           <Route path="/" element={<><Header /><HomePage /></>} />
           <Route path="/about" element={<><Header /><About /></>} />

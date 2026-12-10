@@ -1,0 +1,12 @@
+[
+    { "url": "/Project/r108", "src": "/images/r108/KV.png", "width": 1280, "height": 720, "layout": "full" },
+    { "url": "/Project/AlterEgo", "src": "/images/ALTerEGO/front.png", "width": 1280, "height": 1280, "layout": "left" },
+    { "url": "/Project/GenerativeClock", "src": "/images/GenerativeClock/KV.jpg", "width": 1600, "height": 900, "layout": "right" },
+    { "url": "/Project/VJSystem", "src": "/images/VJSystem/playing.png", "width": 785, "height": 587, "layout": "left" },
+    { "url": "/Project/Sticker", "src": "/images/Sticker/Sticker_desk.jpg", "width": 960, "height": 720, "layout": "right" },
+    { "url": "/Project/DogDetection", "src": "/images/DogDetection/DogDetection.png", "width": 1280, "height": 720, "layout": "full" },
+    { "url": "/Project/LieofMemories", "src": "/images/LieofMemories/playing.jpg", "width": 1567, "height": 1045, "layout": "left" },
+    { "url": "/Project/EN", "src": "/images/EN/EN_main.png", "width": 960, "height": 540, "layout": "right" },
+    { "url": "/Project/FFF", "src": "/images/FFF/FFF.png", "width": 1920, "height": 1920, "layout": "left" },
+    { "url": "/Project/DreamFootball", "src": "/images/DreamFootball/KV.png", "width": 1280, "height": 720, "layout": "full" }
+]
