@@ -1,11 +1,5 @@
 [
     {
-        "src": "/images/GenerativeClock/KV.jpg",
-        "alt": "ジェネラティブなコードアートを背景に時刻・気温・天気を表示するデジタル時計「Generative Clock」",
-        "title": "Generative Clock",
-        "url": "/Project/GenerativeClock"
-    },
-    {
         "src": "/images/VJSystemv2/vjSystem.gif",
         "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアv.2のUI画面",
         "title": "VJ System v.2",
@@ -35,7 +29,6 @@
         "title": "Dog Detection",
         "url": "/Project/DogDetection"
     },
-
     {
         "src": "/images/Portfolio2/KV.png",
         "alt": "p5.js製の動く黒い影を背景にしたポートフォリオWebサイト更新のキービジュアル",
@@ -90,7 +83,6 @@
         "title": "EN",
         "url": "/Project/EN"
     },
-
     {
         "src": "/images/LieofMemories/logo.jpg",
         "alt": "Stable DiffusionとLoRAで生成した画像を用いた対戦型カードゲーム「Lie of Memories」のロゴ",
