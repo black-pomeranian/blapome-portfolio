@@ -1129,3 +1129,30 @@ header .header-area {
     font-size: min(40px, 10.5vw);
   }
 }
+
+/* About の連絡先・SNS（文字で縦に3行） */
+.about-links ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.about-links li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 6px 0;
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+.about-links-label {
+  font-size: 12px;
+}
+.about-links a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}

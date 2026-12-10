@@ -66,55 +66,25 @@ const About = () => {
           </p>
 
           {/* address: 連絡先情報であることを検索エンジン・AIに明示（Bootstrap rebootでfont-style:normal） */}
-          <address className="sns" style={{ marginBottom: 0, fontStyle: 'normal' }}>
-            <div className="text-start mb-4 py-2">
-              <ul aria-label="連絡先・ソーシャルリンク">
-
-                <li>
-                  <a
-                    href="https://www.instagram.com/_black_pomeranian/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="d-block mb-1"
-                    aria-label="Instagram @_black_pomeranian を開く（新しいタブ）"
-                  >
-                    <img
-                      src={`${process.env.PUBLIC_URL}/images/Logo/Instagram_Glyph_White.png`}
-                      alt="Instagram"
-                      className="snsImg"
-                    />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/black-pomeranian"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub black-pomeranian を開く（新しいタブ）"
-                  >
-                    <img
-                      src={`${process.env.PUBLIC_URL}/images/Logo/github-mark-white.png`}
-                      alt="GitHub"
-                      className="snsImg"
-                    />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="mailto:info@black-pomeranian.com"
-                    rel="noopener noreferrer"
-                    className="d-block mb-1"
-                    aria-label="メールで問い合わせる（info@black-pomeranian.com）"
-                  >
-                    <img
-                      src={`${process.env.PUBLIC_URL}/images/Logo/mail.png`}
-                      alt="メールでのお問い合わせ"
-                      className="snsImg"
-                    />
-                  </a>
-                </li>
-              </ul>
-            </div>
+          <address className="about-links" style={{ marginBottom: 0, fontStyle: 'normal' }}>
+            <ul aria-label="連絡先・ソーシャルリンク">
+              <li>
+                <span className="about-links-label">Instagram</span>
+                <a href="https://www.instagram.com/_black_pomeranian/" target="_blank" rel="noopener noreferrer">
+                  @_black_pomeranian
+                </a>
+              </li>
+              <li>
+                <span className="about-links-label">GitHub</span>
+                <a href="https://github.com/black-pomeranian" target="_blank" rel="noopener noreferrer">
+                  black-pomeranian
+                </a>
+              </li>
+              <li>
+                <span className="about-links-label">Mail</span>
+                <a href="mailto:info@black-pomeranian.com">info@black-pomeranian.com</a>
+              </li>
+            </ul>
           </address>
         </section>
       </article>
