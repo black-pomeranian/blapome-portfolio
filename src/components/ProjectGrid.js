@@ -5,8 +5,10 @@ import { Link } from 'react-router-dom';
 
 // プロジェクトのカード一覧（Project ページとホームのダイジェストで共用）
 // limit を渡すと先頭（最新）から指定件数だけ表示する。fullWidth で親の幅いっぱいに並べる
-function ProjectGrid({ limit, fullWidth = false }) {
-  const projects = (limit ? projectsData.slice(0, limit) : projectsData).map(img => ({
+// items を渡すとその一覧を表示（Project ページのジャンル絞り込み用）
+function ProjectGrid({ limit, fullWidth = false, items }) {
+  const source = items || projectsData;
+  const projects = (limit ? source.slice(0, limit) : source).map(img => ({
     ...img,
     src: `${process.env.PUBLIC_URL}${img.src}`
   }));

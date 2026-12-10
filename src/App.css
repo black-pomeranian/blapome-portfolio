@@ -1165,3 +1165,50 @@ header .header-area {
   opacity: 0;
   pointer-events: none;
 }
+
+/* ============================================================
+   Project：ジャンル絞り込みの帯（上部メニューの下に固定）
+   ============================================================ */
+.genre-bar {
+  position: fixed;
+  top: 36px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--gutter);
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.genre-btn {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--acid);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.genre-btn:hover,
+.genre-btn.is-active {
+  color: var(--paper);
+}
+.genre-btn.is-active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.genre-empty {
+  font-family: var(--f-display);
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+@media (max-width: 768px) {
+  .genre-btn {
+    font-size: 11px;
+  }
+}
