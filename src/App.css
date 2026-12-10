@@ -1227,3 +1227,23 @@ header .header-area {
     font-size: 12px;
   }
 }
+
+/* ============================================================
+   作品カードの選択時グリッチ（GlitchCanvas）。画像の上に重ねたキャンバス
+   ============================================================ */
+.glitch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.glitch-canvas.is-on {
+  opacity: 1;
+}
+.project-card:hover .glitch-canvas,
+.project-card.is-active .glitch-canvas {
+  transform: scale(1.03);
+}
