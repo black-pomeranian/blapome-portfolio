@@ -1120,12 +1120,10 @@ header .header-area {
   }
 }
 @media (max-width: 767px) {
-  /* スマホは本文だけで画面の高さを超えるので、画像は画面の高さの 35% までに抑える */
+  /* スマホは縦に並べてページをスクロール。画像は画面の横幅いっぱい（左右の余白まで） */
   .about-page .about-figure img {
     display: block;
-    width: auto;
-    max-width: 100%;
-    max-height: 35svh;
-    margin: 0 auto;
+    width: 100%;
+    height: auto;
   }
 }
