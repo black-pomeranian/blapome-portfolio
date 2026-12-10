@@ -1114,6 +1114,10 @@ header .header-area {
     width: 100%;
     height: auto;
   }
+  /* 狭い画面で名前（改行なし）がはみ出して横スクロールが出ないように */
+  .about-page .about-title {
+    font-size: min(40px, 10.5vw);
+  }
   .about-page > article > section {
     flex: 1 1 0;
     min-width: 0;
