@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import SpectrumMark from './SpectrumMark';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createAudioEngine } from './vj/audioEngine';
+import OutputCanvas from './vj/OutputCanvas';
+import Scope from './vj/Scope';
 import { Link } from 'react-router-dom';
 import { performanceData } from './Performance';
 import projectsData from '../projects.json';
@@ -50,7 +52,6 @@ const Mark = ({ kind }) => {
 
 const allShows = performanceData.flatMap((y) => y.achievements.filter((a) => typeof a === 'object'));
 const firstYear = performanceData[performanceData.length - 1].year;
-const lastShow = latestShows[0];
 
 /* 東京の現在時刻（秒まで） */
 const useTokyoTime = () => {
@@ -147,40 +148,138 @@ const ContactPanel = () => (
 );
 
 const sections = [
-  { id: 'project', label: 'Project', meta: `${projectsData.length} works`, Panel: ProjectPanel },
-  { id: 'about', label: 'About', meta: 'Programmer / VJ / DJ', Panel: AboutPanel },
-  { id: 'performance', label: 'Performance', meta: `${allShows.length} shows since ${firstYear}`, Panel: PerformancePanel },
-  { id: 'contact', label: 'Contact', meta: 'Instagram / GitHub / Mail', Panel: ContactPanel },
+  { id: 'project', label: 'Project', meta: `${projectsData.length} works`, band: '--low', Panel: ProjectPanel },
+  { id: 'about', label: 'About', meta: 'Programmer / VJ / DJ', band: '--mid', Panel: AboutPanel },
+  { id: 'performance', label: 'Performance', meta: `${allShows.length} shows since ${firstYear}`, band: '--high', Panel: PerformancePanel },
+  { id: 'contact', label: 'Contact', meta: 'Instagram / GitHub / Mail', band: '--lv', Panel: ContactPanel },
 ];
 
 const HomePage = () => {
   const [open, setOpen] = useState(null);
   const tokyo = useTokyoTime();
+  const engine = useMemo(() => createAudioEngine(), []);
+  const [mic, setMic] = useState('off'); // off | on | blocked
+  const [params, setParams] = useState({ mode: 'lines', density: 0.5, flash: true });
+  const [gain, setGain] = useState(1);
+  const homeRef = useRef(null);
+  const bpmRef = useRef(null);
+
+  // 毎フレーム解析して、メーター用の CSS 変数を書き込む（React の再描画はしない）
+  useEffect(() => {
+    let raf = 0;
+    const loop = (t) => {
+      engine.update(t);
+      const s = engine.state;
+      const el = homeRef.current;
+      if (el) {
+        el.style.setProperty('--lv', Math.min(1, s.level).toFixed(3));
+        el.style.setProperty('--low', Math.min(1, s.low).toFixed(3));
+        el.style.setProperty('--mid', Math.min(1, s.mid * 1.6).toFixed(3));
+        el.style.setProperty('--high', Math.min(1, s.high * 2.2).toFixed(3));
+        el.style.setProperty('--beat', s.beat.toFixed(3));
+      }
+      if (bpmRef.current) bpmRef.current.textContent = String(s.bpm);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      engine.stopMic();
+    };
+  }, [engine]);
+
+  useEffect(() => {
+    engine.state.gain = gain;
+  }, [engine, gain]);
+
+  const toggleMic = async () => {
+    if (mic === 'on') {
+      engine.stopMic();
+      setMic('off');
+      return;
+    }
+    try {
+      await engine.startMic();
+      setMic('on');
+    } catch (e) {
+      setMic('blocked');
+    }
+  };
+
+  const set = (k, v) => setParams((p) => ({ ...p, [k]: v }));
 
   return (
-    <main className="home">
-      {/* ヒーロー：左上に肩書き、右上に記号、下にステートメント。どれかの行を開くと畳まれる */}
-      <section className={`home-hero ${open ? 'is-collapsed' : ''}`} aria-hidden={open ? true : undefined}>
-        <div className="hero-tags">
-          <h1 className="hero-name">Black Pomeranian:</h1>
-          <ul>
-            <li>VJ / Visual system</li>
-            <li>Installation</li>
-            <li>Web / Game / AI</li>
-            <li>DJ</li>
-          </ul>
-          {/* ライブの読み出し：東京の時刻と直近の出演 */}
-          <dl className="hero-readout">
-            <div><dt>Tokyo</dt><dd>{tokyo} JST</dd></div>
-            <div><dt>Last show</dt><dd>{lastShow.year}.{lastShow.date} {lastShow.title} @ {lastShow.location}</dd></div>
-            <div><dt>Tempo</dt><dd>128 BPM</dd></div>
-          </dl>
+    <main className="home" ref={homeRef}>
+      {/* ヒーロー：VJソフトの画面。背景は音に反応する出力映像、その上に入力・プレビュー・出力設定のパネル */}
+      <section className={`home-hero vj ${open ? 'is-collapsed' : ''}`} aria-label="Audio reactive visual">
+        <OutputCanvas engine={engine} params={params} />
+
+        <div className="vj-top">
+          <div className="vj-panel vj-id">
+            <h1 className="hero-name">Black Pomeranian</h1>
+            <p className="vj-roles">VJ / Visual system · Installation · Web / Game / AI · DJ</p>
+            <p className="vj-small">Tokyo {tokyo} JST</p>
+          </div>
+
+          <div className="vj-panel vj-audio">
+            <div className="vj-head">
+              <span>Audio in</span>
+              <span className={`vj-src ${mic === 'on' ? 'is-live' : ''}`}>{mic === 'on' ? 'Mic' : 'Demo signal'}</span>
+            </div>
+            <button type="button" className={`vj-btn vj-mic ${mic === 'on' ? 'is-on' : ''}`} onClick={toggleMic} aria-pressed={mic === 'on'}>
+              {mic === 'on' ? '■ Mic off' : '● Mic on'}
+            </button>
+            {mic === 'blocked' && <p className="vj-small vj-warn">マイクが許可されませんでした</p>}
+            <div className="vj-meters">
+              {[['Level', '--lv'], ['Low', '--low'], ['Mid', '--mid'], ['High', '--high']].map(([name, v]) => (
+                <div key={name} className="vj-meter-row">
+                  <span>{name}</span>
+                  <span className="vj-meter"><i style={{ transform: `scaleX(var(${v}, 0))` }} /></span>
+                </div>
+              ))}
+            </div>
+            <div className="vj-beat">
+              <span className="vj-lamp" aria-hidden="true" />
+              <span>Beat</span>
+              <span className="vj-bpm"><span ref={bpmRef}>120</span> BPM</span>
+            </div>
+            <label className="vj-slider">
+              <span>Gain</span>
+              <input type="range" min="0.5" max="4" step="0.1" value={gain} onChange={(e) => setGain(Number(e.target.value))} disabled={mic !== 'on'} />
+            </label>
+          </div>
+
+          <div className="vj-panel vj-scope">
+            <div className="vj-head"><span>FFT</span><span>128 bins</span></div>
+            <Scope engine={engine} />
+          </div>
         </div>
-        <SpectrumMark className="hero-mark" />
-        <div className="hero-statement">
-          <p className="hero-statement-jp" lang="ja"><span>音を、</span><span>コードで、</span><span>光にする。</span></p>
-          <p className="hero-statement-en" lang="en">Real-time visuals for clubs, installations and the web.</p>
+
+        <div className="vj-bottom">
+          <div className="hero-statement">
+            <p className="hero-statement-jp" lang="ja"><span>音を、</span><span>コードで、</span><span>光にする。</span></p>
+            <p className="hero-statement-en" lang="en"><span>Real-time visuals for clubs, installations and the web.</span></p>
+          </div>
+
+          <div className="vj-panel vj-params">
+            <div className="vj-head"><span>Output</span><span>Layer 1</span></div>
+            <div className="vj-modes" role="group" aria-label="Mode">
+              {['lines', 'bars', 'rings'].map((m) => (
+                <button key={m} type="button" className={`vj-btn ${params.mode === m ? 'is-on' : ''}`} aria-pressed={params.mode === m} onClick={() => set('mode', m)}>
+                  {m}
+                </button>
+              ))}
+            </div>
+            <label className="vj-slider">
+              <span>Density</span>
+              <input type="range" min="0" max="1" step="0.01" value={params.density} onChange={(e) => set('density', Number(e.target.value))} />
+            </label>
+            <button type="button" className={`vj-btn vj-wide ${params.flash ? 'is-on' : ''}`} aria-pressed={params.flash} onClick={() => set('flash', !params.flash)}>
+              Beat flash
+            </button>
+          </div>
         </div>
+
         {/* 視覚には表示されないが、検索エンジン・AI・スクリーンリーダーに人物概要を伝える */}
         <p className="visually-hidden">
           Black Pomeranian（ブラックポメラニアン）は東京拠点のVJ / DJ / クリエイティブプログラマー。
@@ -190,7 +289,7 @@ const HomePage = () => {
       </section>
 
       {/* 開閉する行 */}
-      {sections.map(({ id, label, meta, Panel }) => {
+      {sections.map(({ id, label, meta, band, Panel }) => {
         const isOpen = open === id;
         return (
           <section key={id} className={`acc ${isOpen ? 'is-open' : ''}`}>
@@ -204,6 +303,7 @@ const HomePage = () => {
               >
                 <span className="acc-label">{label}</span>
                 <span className="acc-meta">{meta}</span>
+                <span className="acc-meter" aria-hidden="true"><i style={{ transform: `scaleX(var(${band}, 0))` }} /></span>
                 <Mark kind={id} />
               </button>
             </h2>

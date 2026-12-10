@@ -1235,3 +1235,235 @@ h1.project-title {
     padding: 4px 14px 20px;
   }
 }
+
+/* ============================================================
+   VJ console（ホームのヒーロー）
+   ============================================================ */
+.home-hero.vj {
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px;
+  min-height: 560px;
+}
+.vj-output {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.vj-top,
+.vj-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.vj-bottom {
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* パネル：白地に1pxの罫線、等幅っぽい小さな大文字ラベル */
+.vj-panel {
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  padding: 10px 12px 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.vj-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -10px -12px 10px;
+  padding: 5px 12px;
+  background: var(--ink);
+  color: #fff;
+  text-transform: uppercase;
+}
+.vj-id {
+  width: 240px;
+}
+.vj-id .hero-name {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.vj-roles {
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+.vj-small {
+  margin: 0;
+  color: var(--paper-dim);
+  font-variant-numeric: tabular-nums;
+}
+.vj-warn {
+  margin-top: 6px;
+}
+.vj-audio {
+  width: 240px;
+}
+.vj-scope {
+  margin-left: auto;
+  width: 280px;
+}
+.vj-scope-canvas {
+  display: block;
+  width: 100%;
+  height: 96px;
+}
+.vj-src.is-live {
+  color: var(--acid);
+}
+
+.vj-btn {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.vj-btn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.vj-btn.is-on {
+  background: var(--ink);
+  color: var(--acid);
+}
+.vj-mic,
+.vj-wide {
+  width: 100%;
+}
+
+.vj-meters {
+  margin-top: 10px;
+  display: grid;
+  gap: 5px;
+}
+.vj-meter-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  text-transform: uppercase;
+}
+.vj-meter,
+.acc-meter {
+  position: relative;
+  display: block;
+  height: 8px;
+  border: 1px solid var(--fg);
+  overflow: hidden;
+}
+.vj-meter i,
+.acc-meter i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: repeating-linear-gradient(90deg, var(--fg) 0 4px, transparent 4px 6px);
+}
+
+.vj-beat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  text-transform: uppercase;
+}
+.vj-lamp {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+  background: var(--acid);
+  opacity: calc(0.1 + var(--beat, 0) * 0.9);
+}
+.vj-bpm {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.vj-slider {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  text-transform: uppercase;
+}
+.vj-slider input {
+  width: 100%;
+  accent-color: var(--ink);
+}
+.vj-slider input:disabled {
+  opacity: 0.35;
+}
+
+.vj-params {
+  width: 240px;
+}
+.vj-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+/* 映像の上でも読めるよう、文字の背後だけ白く塗る */
+.vj .hero-statement span {
+  background: var(--bg);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.vj .hero-statement-jp span {
+  padding: 0 0.08em;
+}
+
+/* 行のレベルメーター：それぞれ低・中・高・全体の帯域に反応 */
+.acc-meter {
+  width: 72px;
+  margin-right: 20px;
+}
+.acc-row:hover .acc-meter {
+  border-color: #fff;
+}
+.acc-row:hover .acc-meter i {
+  background: repeating-linear-gradient(90deg, var(--acid) 0 4px, transparent 4px 6px);
+}
+
+@media (max-width: 900px) {
+  .vj-scope {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .home-hero.vj {
+    padding: 10px;
+    min-height: 640px;
+  }
+  .vj-top,
+  .vj-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .vj-id,
+  .vj-audio,
+  .vj-params {
+    width: auto;
+  }
+  .vj-id {
+    display: none;
+  }
+  .acc-meter {
+    width: 40px;
+    margin-left: auto;
+    margin-right: 12px;
+  }
+}
