@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProjectGrid from './ProjectGrid';
 import { performanceData } from './Performance';
@@ -16,6 +16,15 @@ const SectionHead = ({ id, title, to, linkLabel }) => (
 );
 
 const HomePage = () => {
+  // 少しでもスクロールしたら「Scroll ↓」を消す（一番上に戻ると再表示）
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <main className="home">
       {/* ヒーロー */}
@@ -31,7 +40,7 @@ const HomePage = () => {
           インスタレーション・Web・ゲーム・AI・VRのインタラクティブ開発を行う。
         </p>
         {/* 下にコンテンツがあることを示すスクロール案内 */}
-        <a href="#home-body" className="home-scroll" aria-label="下へスクロール">
+        <a href="#home-body" className={`home-scroll${scrolled ? ' is-hidden' : ''}`} aria-label="下へスクロール">
           <span>Scroll</span>
           <span className="home-scroll-arrow" aria-hidden="true">↓</span>
         </a>

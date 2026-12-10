@@ -1156,3 +1156,12 @@ header .header-area {
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
+
+/* スクロールしたら Scroll ↓ をフェードアウト */
+.home-scroll {
+  transition: opacity 0.4s ease;
+}
+.home-scroll.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
