@@ -36,6 +36,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* 全体に薄いフィルムノイズを重ねる（以前の背景と同じ） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('./Images/noise.jpg');
+  background-repeat: repeat;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9999;
+}
+
 code {
   font-family: var(--f-mono);
 }
