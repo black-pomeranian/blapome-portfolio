@@ -52,10 +52,12 @@ code {
   font-family: var(--f-mono);
 }
 
-/* Bootstrap の body 白背景より優先して、全ページ無地の黒にする */
-html,
-html body {
+/* 地の色は html に置き、body は透明に（Bootstrap の白を打ち消しつつ、z-index:-1 の p5 背景を隠さない） */
+html {
   background-color: var(--ink);
+}
+html body {
+  background-color: transparent;
 }
 div {
   background-color: transparent;
