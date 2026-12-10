@@ -1033,17 +1033,17 @@ h1.project-title, .date, .descliption-jp, .descliption-en, .credit {
   mix-blend-mode: difference;
 }
 
-/* 上部の帯の文字はサイトの黄緑。ホバー中・表示中のページは白 */
+/* 上部の帯の文字は白。ホバー中・表示中のページはサイトの黄緑 */
 header .title h3,
 .header-title,
 nav ul li a,
 .header-link {
-  color: var(--acid);
+  color: var(--paper);
 }
 header .title:hover h3,
 .header-link:hover,
 .header-link.active {
-  color: var(--paper);
+  color: var(--acid);
 }
 
 /* ============================================================
