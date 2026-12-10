@@ -1,7 +1,9 @@
 import React, { useRef, useEffect } from 'react';
 import p5 from 'p5';
 
-const sketch = (p) => {
+// squares: 黄緑の四角（DOM要素）。本文の文字が反転ブレンドで黄緑を拾わないよう、
+// キャンバスではなく本文より手前の別レイヤーに置き、位置だけここから動かす
+const makeSketch = (squares) => (p) => {
   let targetX, targetY;
   let tx = 0;
   let ty = 10000;
@@ -66,11 +68,11 @@ const sketch = (p) => {
       }
     }
 
-    p.noStroke();
-    p.fill(173, 255, 47, 150);
-    p.rect(virtualMouseX, virtualMouseY, 20, 20);
-    p.fill(173, 255, 47, 150);
-    p.rect(targetX, targetY, 20, 20);
+    const place = (el, x, y) => {
+      if (el) el.style.transform = `translate(${x - 10}px, ${y - 10}px)`;
+    };
+    place(squares.current[0], virtualMouseX, virtualMouseY);
+    place(squares.current[1], targetX, targetY);
   };
 
   p.windowResized = () => {
@@ -81,6 +83,7 @@ const sketch = (p) => {
 const P5Background = () => {
   const canvasRef = useRef(null);
   const p5InstanceRef = useRef(null);
+  const squaresRef = useRef([]);
 
   useEffect(() => {
     // react-snap によるプリレンダリング中はキャンバスを生成しない
@@ -89,7 +92,7 @@ const P5Background = () => {
       return;
     }
     if (canvasRef.current && !p5InstanceRef.current) {
-      p5InstanceRef.current = new p5(sketch, canvasRef.current);
+      p5InstanceRef.current = new p5(makeSketch(squaresRef), canvasRef.current);
     }
 
     return () => {
@@ -100,12 +103,32 @@ const P5Background = () => {
     };
   }, []);
 
+  const squareStyle = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 20,
+    height: 20,
+    background: 'rgba(173, 255, 47, 0.59)',
+    transform: 'translate(-100px, -100px)',
+  };
+
   return (
-    <div
-      ref={canvasRef}
-      className="fixed inset-0 bg-transparent overflow-hidden"
-      style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: -1 }}
-    />
+    <>
+      <div
+        ref={canvasRef}
+        className="fixed inset-0 bg-transparent overflow-hidden"
+        style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: -1 }}
+      />
+      {/* 黄緑の四角は本文より手前（上部の帯よりは奥）に置き、文字の反転の対象から外す */}
+      <div
+        aria-hidden="true"
+        style={{ position: 'fixed', inset: 0, zIndex: 2, pointerEvents: 'none', overflow: 'hidden' }}
+      >
+        <div ref={(el) => (squaresRef.current[0] = el)} style={squareStyle} />
+        <div ref={(el) => (squaresRef.current[1] = el)} style={squareStyle} />
+      </div>
+    </>
   );
 };
 
