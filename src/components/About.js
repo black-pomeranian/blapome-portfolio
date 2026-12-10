@@ -3,7 +3,7 @@ import React from 'react';
 const About = () => {
   return (
     <main className="container flex justify-center ">
-      <article className="flex flex-col md:flex-row md:space-x-14 space-y-10 md:space-y-0 w-full md:w-10/12">
+      <article className="flex flex-col md:flex-row md:space-x-14 space-y-10 md:space-y-0 w-full">
         {/* プロフィール画像 */}
         <figure className="flex-1 about-figure" style={{ margin: 0 }}>
           <img

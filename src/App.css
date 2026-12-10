@@ -1047,3 +1047,45 @@ header .title:hover h3,
 .header-link.active {
   color: var(--paper);
 }
+
+/* ============================================================
+   コンテンツの左右端を上部の帯の文字（ロゴ左端〜Performance右端）にそろえる
+   ============================================================ */
+:root {
+  --gutter: 28px;
+}
+@media (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+header .header-area {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+/* Bootstrap の .container（後から読み込まれる）に負けないよう .App を前に付ける */
+.App .container,
+.App .container-fluid {
+  width: 100%;
+  max-width: none;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.App .home-body {
+  width: 100%;
+  max-width: none;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.App .perf-inner {
+  max-width: none;
+}
+.App .project {
+  padding: 0;
+}
+/* 作品ページの中央寄せ 8/12 カラムを全幅に */
+.App .project .col-md-8 {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+}
