@@ -1089,3 +1089,43 @@ header .header-area {
   width: 100%;
   max-width: 100%;
 }
+
+/* ============================================================
+   About：スクロールしないよう、プロフィール画像を画面の高さに収める
+   ============================================================ */
+@media (min-width: 768px) {
+  .App .about-page {
+    height: 100vh;
+    height: 100svh;
+    padding-top: 76px;
+    padding-bottom: 40px;
+  }
+  .about-page > article {
+    height: 100%;
+    min-height: 0;
+  }
+  /* 画像（正方形）の一辺 = 横幅の半分と、上下の余白を除いた画面の高さの小さい方 */
+  .about-page .about-figure {
+    flex: 0 0 auto;
+    width: min(50%, calc(100svh - 116px));
+  }
+  .about-page .about-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .about-page > article > section {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+@media (max-width: 767px) {
+  /* スマホは本文だけで画面の高さを超えるので、画像は画面の高さの 35% までに抑える */
+  .about-page .about-figure img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 35svh;
+    margin: 0 auto;
+  }
+}
