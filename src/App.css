@@ -940,21 +940,54 @@ h1.project-title {
 
 .hero-mark {
   position: absolute;
-  top: 20px;
-  right: 24px;
-  width: clamp(80px, 11vw, 160px);
+  top: 12px;
+  right: 12px;
+  width: clamp(140px, 22vw, 320px);
+  aspect-ratio: 1;
   height: auto;
-  color: var(--fg);
 }
 
-.hero-statement {
+/* 東京時刻などのライブ表示 */
+.hero-readout {
+  margin: 28px 0 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+.hero-readout div {
+  display: flex;
+  gap: 12px;
+}
+.hero-readout dt {
+  width: 72px;
+  font-weight: 400;
+  color: var(--paper-faint);
+  text-transform: uppercase;
+}
+.hero-readout dd {
   margin: 0;
-  max-width: 1100px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-statement p {
+  margin: 0;
+}
+.hero-statement-jp {
+  font-family: var(--f-jp);
+  font-weight: 700;
+  font-size: clamp(36px, 7vw, 112px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hero-statement-jp span {
+  display: inline-block;
+}
+.hero-statement-en {
+  margin-top: 14px !important;
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(32px, 5.4vw, 84px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-size: clamp(14px, 1.4vw, 20px);
 }
 
 /* 行 */
@@ -992,9 +1025,27 @@ h1.project-title {
   fill: var(--fg);
   transition: transform 0.3s ease;
 }
-.acc-row:hover .acc-label {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.acc-meta {
+  margin-left: auto;
+  margin-right: 28px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--paper-faint);
+}
+/* 行のホバー：上下の帯と同じ黒に反転 */
+.acc-row {
+  transition: background 0.15s, color 0.15s;
+}
+.acc-row:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.acc-row:hover .acc-mark {
+  fill: #fff;
+}
+.acc-row:hover .acc-meta {
+  color: var(--acid);
 }
 .acc.is-open .acc-row {
   border-bottom: 1px solid var(--fg);
@@ -1142,9 +1193,15 @@ h1.project-title {
     font-size: 13px;
   }
   .hero-mark {
-    top: 16px;
-    right: 14px;
-    width: 72px;
+    top: 8px;
+    right: 8px;
+    width: 120px;
+  }
+  .hero-readout dt {
+    width: 64px;
+  }
+  .acc-meta {
+    display: none;
   }
   .acc-row {
     padding: 8px 14px;

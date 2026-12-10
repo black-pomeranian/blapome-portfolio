@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import SpectrumMark from './SpectrumMark';
 import { Link } from 'react-router-dom';
 import { performanceData } from './Performance';
 import projectsData from '../projects.json';
@@ -47,17 +48,21 @@ const Mark = ({ kind }) => {
   );
 };
 
-/* ヒーロー右上の大きなアスタリスク */
-const Asterisk = () => (
-  <svg className="hero-mark" viewBox="0 0 100 100" aria-hidden="true">
-    <g fill="currentColor">
-      <rect x="45" y="0" width="10" height="100" />
-      <rect x="0" y="45" width="100" height="10" />
-      <rect x="45" y="0" width="10" height="100" transform="rotate(45 50 50)" />
-      <rect x="45" y="0" width="10" height="100" transform="rotate(-45 50 50)" />
-    </g>
-  </svg>
-);
+const allShows = performanceData.flatMap((y) => y.achievements.filter((a) => typeof a === 'object'));
+const firstYear = performanceData[performanceData.length - 1].year;
+const lastShow = latestShows[0];
+
+/* 東京の現在時刻（秒まで） */
+const useTokyoTime = () => {
+  const fmt = () =>
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+  const [now, setNow] = useState(fmt);
+  useEffect(() => {
+    const id = setInterval(() => setNow(fmt()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return now;
+};
 
 const ProjectPanel = () => (
   <div className="panel-works">
@@ -142,14 +147,15 @@ const ContactPanel = () => (
 );
 
 const sections = [
-  { id: 'project', label: 'Project', Panel: ProjectPanel },
-  { id: 'about', label: 'About', Panel: AboutPanel },
-  { id: 'performance', label: 'Performance', Panel: PerformancePanel },
-  { id: 'contact', label: 'Contact', Panel: ContactPanel },
+  { id: 'project', label: 'Project', meta: `${projectsData.length} works`, Panel: ProjectPanel },
+  { id: 'about', label: 'About', meta: 'Programmer / VJ / DJ', Panel: AboutPanel },
+  { id: 'performance', label: 'Performance', meta: `${allShows.length} shows since ${firstYear}`, Panel: PerformancePanel },
+  { id: 'contact', label: 'Contact', meta: 'Instagram / GitHub / Mail', Panel: ContactPanel },
 ];
 
 const HomePage = () => {
   const [open, setOpen] = useState(null);
+  const tokyo = useTokyoTime();
 
   return (
     <main className="home">
@@ -163,12 +169,18 @@ const HomePage = () => {
             <li>Web / Game / AI</li>
             <li>DJ</li>
           </ul>
+          {/* ライブの読み出し：東京の時刻と直近の出演 */}
+          <dl className="hero-readout">
+            <div><dt>Tokyo</dt><dd>{tokyo} JST</dd></div>
+            <div><dt>Last show</dt><dd>{lastShow.year}.{lastShow.date} {lastShow.title} @ {lastShow.location}</dd></div>
+            <div><dt>Tempo</dt><dd>128 BPM</dd></div>
+          </dl>
         </div>
-        <Asterisk />
-        <p className="hero-statement">
-          Code, sound &amp; light —<br />
-          real-time visuals for clubs, installations and the web
-        </p>
+        <SpectrumMark className="hero-mark" />
+        <div className="hero-statement">
+          <p className="hero-statement-jp" lang="ja"><span>音を、</span><span>コードで、</span><span>光にする。</span></p>
+          <p className="hero-statement-en" lang="en">Real-time visuals for clubs, installations and the web.</p>
+        </div>
         {/* 視覚には表示されないが、検索エンジン・AI・スクリーンリーダーに人物概要を伝える */}
         <p className="visually-hidden">
           Black Pomeranian（ブラックポメラニアン）は東京拠点のVJ / DJ / クリエイティブプログラマー。
@@ -178,7 +190,7 @@ const HomePage = () => {
       </section>
 
       {/* 開閉する行 */}
-      {sections.map(({ id, label, Panel }) => {
+      {sections.map(({ id, label, meta, Panel }) => {
         const isOpen = open === id;
         return (
           <section key={id} className={`acc ${isOpen ? 'is-open' : ''}`}>
@@ -191,6 +203,7 @@ const HomePage = () => {
                 onClick={() => setOpen(isOpen ? null : id)}
               >
                 <span className="acc-label">{label}</span>
+                <span className="acc-meta">{meta}</span>
                 <Mark kind={id} />
               </button>
             </h2>
