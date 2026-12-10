@@ -938,13 +938,76 @@ h1.project-title {
   line-height: 1.35;
 }
 
-.hero-mark {
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+.hero-idx {
+  display: inline-block;
+  width: 1.4em;
+  color: var(--paper-faint);
+}
+
+/* 右上の波形モニター（VJソフトのプレビュー画面） */
+.monitor {
+  flex: 0 0 auto;
+  width: clamp(220px, 30vw, 440px);
+  margin: 0;
+  border: 1px solid var(--fg);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.monitor-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 8px;
+}
+.monitor-bar:first-child {
+  border-bottom: 1px solid var(--fg);
+}
+.monitor-bar:last-child {
+  border-top: 1px solid var(--fg);
+  color: var(--paper-dim);
+}
+.monitor-live {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+.monitor-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  /* 細かい方眼（オシロスコープの目盛り） */
+  background:
+    linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / 12.5% 100%;
+}
+.monitor-screen::after {
+  /* 中心の十字 */
+  content: "";
   position: absolute;
-  top: 20px;
-  right: 24px;
-  width: clamp(80px, 11vw, 160px);
-  height: auto;
-  color: var(--fg);
+  inset: 0;
+  background:
+    linear-gradient(var(--fg), var(--fg)) center / 100% 1px no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+}
+.monitor-screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
 }
 
 .hero-statement {
@@ -955,6 +1018,39 @@ h1.project-title {
   font-size: clamp(32px, 5.4vw, 84px);
   line-height: 1.02;
   letter-spacing: -0.035em;
+}
+
+/* 文中の1語だけアクセント色の帯で塗る */
+.hl {
+  background: var(--acid);
+  color: var(--ink);
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* 右下の計器表示（タイムコード・座標） */
+.hero-hud {
+  flex: 0 0 auto;
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+.hero-hud div {
+  display: flex;
+  gap: 12px;
+}
+.hero-hud dt {
+  width: 3.4em;
+  color: var(--paper-faint);
+}
+.hero-hud dd {
+  margin: 0;
+}
+.tc {
+  font-variant-numeric: tabular-nums;
 }
 
 /* 行 */
@@ -968,9 +1064,11 @@ h1.project-title {
   margin: 0;
 }
 .acc-row {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr auto auto;
   align-items: center;
-  justify-content: space-between;
+  column-gap: 20px;
   width: 100%;
   padding: 8px 20px;
   background: none;
@@ -978,6 +1076,35 @@ h1.project-title {
   color: var(--fg);
   text-align: left;
   cursor: pointer;
+  isolation: isolate;
+}
+/* ホバーで左からアクセント色が満ちる */
+.acc-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--acid);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.acc-row:hover::before,
+.acc.is-open .acc-row::before {
+  transform: scaleX(1);
+}
+.acc-ch,
+.acc-meta {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--paper-dim);
+}
+.acc-row:hover .acc-ch,
+.acc-row:hover .acc-meta,
+.acc.is-open .acc-ch,
+.acc.is-open .acc-meta {
+  color: var(--ink);
 }
 .acc-label {
   font-family: var(--f-display);
@@ -986,18 +1113,47 @@ h1.project-title {
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-.acc-mark {
-  width: 22px;
-  height: 22px;
-  fill: var(--fg);
-  transition: transform 0.3s ease;
-}
-.acc-row:hover .acc-label {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .acc.is-open .acc-row {
   border-bottom: 1px solid var(--fg);
+}
+
+/* レベルメーター：普段は低く止まり、ホバー・開いた行で振れる */
+.meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.meter i {
+  display: block;
+  width: 3px;
+  height: 20%;
+  background: var(--fg);
+}
+.acc-row:hover .meter i,
+.acc.is-open .meter i {
+  animation: level 0.6s ease-in-out var(--d) infinite alternate;
+}
+@keyframes level {
+  from { height: 15%; }
+  to { height: var(--h); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acc-row:hover .meter i,
+  .acc.is-open .meter i {
+    animation: none;
+    height: var(--h);
+  }
+  .monitor-live {
+    animation: none;
+  }
+}
+
+.work-no {
+  margin-right: 10px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--paper-faint);
 }
 .acc-panel {
   animation: panel-in 0.4s ease;
@@ -1141,12 +1297,20 @@ h1.project-title {
   .hero-tags ul {
     font-size: 13px;
   }
-  .hero-mark {
-    top: 16px;
-    right: 14px;
-    width: 72px;
+  .hero-top {
+    flex-direction: column;
+  }
+  .monitor {
+    width: 100%;
+  }
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
   }
   .acc-row {
+    grid-template-columns: 44px 1fr auto auto;
+    column-gap: 12px;
     padding: 8px 14px;
   }
   .panel-works {
