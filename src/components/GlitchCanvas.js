@@ -90,6 +90,24 @@ function GlitchCanvas({ imgRef, active }) {
           ctx.drawImage(small, (sx + ox) / BLOCK, sy / BLOCK, bw / BLOCK, bh / BLOCK, sx, sy, bw, bh);
         }
 
+        // ピクセルの引き延ばし：ある1行（たまに1列）を、縦（横）長の帯に伸ばす
+        const stretches = 1 + rnd(3);
+        for (let i = 0; i < stretches; i += 1) {
+          if (Math.random() < 0.8) {
+            const cw = 8 * (1 + rnd(8));
+            const x = Math.round(rnd(w) / 8) * 8;
+            const y = rnd(h);
+            const len = Math.min(h - y, 30 + rnd(Math.round(h * 0.6)));
+            ctx.drawImage(canvas, x, y, cw, 1, x, y, cw, len);
+          } else {
+            const ch = 4 * (1 + rnd(6));
+            const y = Math.round(rnd(h) / 4) * 4;
+            const x = rnd(w);
+            const len = Math.min(w - x, 30 + rnd(Math.round(w * 0.4)));
+            ctx.drawImage(canvas, x, y, 1, ch, x, y, len, ch);
+          }
+        }
+
         // 元画像を薄く重ねて、何の画像かわかる程度に戻す。たまに一気に戻す
         ctx.globalAlpha = frame % 40 === 0 ? 0.85 : 0.07;
         ctx.drawImage(base, 0, 0);
