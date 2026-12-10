@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // 作品カードのグリッチ（データモッシュ風）。active の間だけ、画像のブロックを引きずったり
-// 粗いモザイク・ピクセルの引き延ばしで崩す。崩れた状態と元画像を 0/1 でパッと切り替える
+// 粗いモザイク・ピクセルの引き延ばしで崩す。選択した瞬間から崩れた状態がパッと出て、数コマごとに崩し直す
 const BLOCK = 16;
 
 function drawCover(ctx, img, w, h) {
@@ -49,34 +49,20 @@ function GlitchCanvas({ imgRef, active }) {
       small.getContext('2d').drawImage(base, 0, 0, small.width, small.height);
 
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(base, 0, 0);
-
-      let glitching = false;
-      let left = 1;
+      let left = 0;
       let vx = 0;
       let vy = 0;
       let last = 0;
 
-      const step = (t) => {
-        if (stopped) return;
-        raf = requestAnimationFrame(step);
-        if (t - last < 55) return; // 約18fps でカクカク動かす
-        last = t;
-
-        // 0/1 で切り替える：崩れた状態（数フレーム）と元画像（1〜3フレーム）をパッと行き来する
+      // 1コマ分のグリッチ。崩れの塊（数コマ）ごとに元画像から崩し直すので、元画像そのものは出さない
+      const glitchFrame = () => {
         left -= 1;
         if (left <= 0) {
-          glitching = !glitching;
-          left = glitching ? 4 + rnd(10) : 1 + rnd(3);
-          if (!glitching) {
-            ctx.drawImage(base, 0, 0);
-            return;
-          }
-          // 崩れ始めるたびに動きの向き（モーションベクトル）を変える
+          left = 3 + rnd(8);
+          ctx.drawImage(base, 0, 0);
           vx = (rnd(7) - 3) * BLOCK * 0.75;
           vy = (rnd(7) - 3) * BLOCK * 0.75;
         }
-        if (!glitching) return;
 
         // 横一列の帯をまるごとずらす（激しめのズレ）
         if (Math.random() < 0.35) {
@@ -125,6 +111,15 @@ function GlitchCanvas({ imgRef, active }) {
           }
         }
       };
+
+      const step = (t) => {
+        if (stopped) return;
+        raf = requestAnimationFrame(step);
+        if (t - last < 55) return; // 約18fps でカクカク動かす
+        last = t;
+        glitchFrame();
+      };
+      glitchFrame(); // 選択した瞬間から崩れた状態で出す
       raf = requestAnimationFrame(step);
     };
 
