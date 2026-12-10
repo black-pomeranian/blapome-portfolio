@@ -988,31 +988,40 @@ nav ul li a,
   font-size: 14px;
 }
 
-@media (min-width: 769px) {
-  /* ロゴ・About・Project・Performance を帯の中で同じ間隔に並べる */
-  header .header-area .nav,
-  header .header-area .nav ul {
-    display: contents;
-  }
-  header .header-area .nav ul li {
-    margin: 0;
-  }
+/* ロゴ・About・Project・Performance を帯の中で同じ間隔に並べる（PC・スマホ共通） */
+header .header-area .nav,
+header .header-area .nav ul {
+  display: contents;
+}
+header .header-area .nav {
+  /* スマホ用だった全画面メニューの設定を打ち消す */
+  visibility: visible;
+  opacity: 1;
+}
+header .header-area .nav ul li {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  border: 0;
+}
+header .header-area .nav-toggle {
+  display: none;
 }
 
 @media (max-width: 768px) {
   header .header-area {
-    height: 44px;
-    padding: 0 20px;
+    padding: 0 16px;
   }
   header .title h3,
   .header-title {
-    margin: 0;
+    font-size: 15px;
   }
-  .nav-toggle {
-    margin-right: 0;
-  }
-  /* Bootstrap の .nav { padding-left: 0 } に負けないように */
-  header .header-area .nav {
-    padding: 0 28px;
+  header .header-area .nav ul li a {
+    display: inline;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
   }
 }
