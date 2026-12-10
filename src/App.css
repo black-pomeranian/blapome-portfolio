@@ -1201,11 +1201,6 @@ header .header-area {
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
-.genre-count {
-  top: -0.5em;
-  font-size: 10px;
-  opacity: 0.7;
-}
 .genre-btn:hover {
   border-color: var(--acid);
 }

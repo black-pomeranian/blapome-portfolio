@@ -3,10 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import ProjectGrid from './ProjectGrid';
 import projectsData from '../projects.json';
 
-const GENRES = ['System', 'Video', 'Installation', 'Web', 'Graphic'];
-const counts = Object.fromEntries(
-  GENRES.map((g) => [g, projectsData.filter((p) => (p.genres || []).includes(g)).length])
-);
+const GENRES = ['System', 'Video', 'Installation', 'Web', 'Graphic', 'Game'];
 
 function Projects() {
   // 選択中のジャンル（空 = All）。複数選択可、All を押すと全解除
@@ -36,7 +33,7 @@ function Projects() {
           aria-pressed={selected.length === 0}
           onClick={() => setSelected([])}
         >
-          All<sup className="genre-count">{projectsData.length}</sup>
+          All
         </button>
         {GENRES.map((g) => (
           <button
@@ -46,7 +43,7 @@ function Projects() {
             aria-pressed={selected.includes(g)}
             onClick={() => toggle(g)}
           >
-            {g}<sup className="genre-count">{counts[g]}</sup>
+            {g}
           </button>
         ))}
       </nav>
