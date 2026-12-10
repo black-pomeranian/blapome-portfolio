@@ -4,6 +4,9 @@ import ProjectGrid from './ProjectGrid';
 import projectsData from '../projects.json';
 
 const GENRES = ['System', 'Video', 'Installation', 'Web', 'Graphic'];
+const counts = Object.fromEntries(
+  GENRES.map((g) => [g, projectsData.filter((p) => (p.genres || []).includes(g)).length])
+);
 
 function Projects() {
   // 選択中のジャンル（空 = All）。複数選択可、All を押すと全解除
@@ -25,7 +28,7 @@ function Projects() {
       {/* 視覚には表示されないページ見出し（検索エンジン・AI・スクリーンリーダー向け） */}
       <h1 className="visually-hidden">Projects — Black Pomeranian の制作実績（VJシステム・インスタレーション・Web・ゲーム・AI・映像）</h1>
 
-      {/* ジャンルの絞り込み（上部の帯の下に固定） */}
+      {/* ジャンルの絞り込み（最初はメニューと画像の間、スクロールするとメニューの下に貼り付く） */}
       <nav className="genre-bar" aria-label="ジャンルで絞り込む">
         <button
           type="button"
@@ -33,7 +36,7 @@ function Projects() {
           aria-pressed={selected.length === 0}
           onClick={() => setSelected([])}
         >
-          All
+          All<sup className="genre-count">{projectsData.length}</sup>
         </button>
         {GENRES.map((g) => (
           <button
@@ -43,7 +46,7 @@ function Projects() {
             aria-pressed={selected.includes(g)}
             onClick={() => toggle(g)}
           >
-            {g}
+            {g}<sup className="genre-count">{counts[g]}</sup>
           </button>
         ))}
       </nav>

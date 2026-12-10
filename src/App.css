@@ -1167,40 +1167,52 @@ header .header-area {
 }
 
 /* ============================================================
-   Project：ジャンル絞り込みの帯（上部メニューの下に固定）
+   Project：ジャンル絞り込み（丸いボタン、左寄せ）
+   最初はメニューと最初の画像の間。スクロールするとメニューの下に貼り付く
    ============================================================ */
+.App .project-index {
+  height: auto;
+  min-height: 100vh;
+  padding-top: 60px;
+}
 .genre-bar {
-  position: fixed;
-  top: 36px;
-  left: 0;
-  right: 0;
+  position: sticky;
+  top: 48px;
   z-index: 3;
-  height: 32px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 var(--gutter);
-  background: var(--ink);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 28px;
 }
 .genre-btn {
-  background: none;
-  border: 0;
-  padding: 4px 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 7px 18px 8px;
+  border: 1px solid var(--paper);
+  border-radius: 999px;
+  background: var(--ink);
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1;
   letter-spacing: 0.02em;
-  color: var(--acid);
-  cursor: pointer;
-  transition: color 0.2s;
-}
-.genre-btn:hover,
-.genre-btn.is-active {
   color: var(--paper);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.genre-count {
+  top: -0.5em;
+  font-size: 10px;
+  opacity: 0.7;
+}
+.genre-btn:hover {
+  border-color: var(--acid);
 }
 .genre-btn.is-active {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: var(--acid);
+  border-color: var(--acid);
+  color: var(--ink);
 }
 .genre-empty {
   font-family: var(--f-display);
@@ -1208,7 +1220,15 @@ header .header-area {
   mix-blend-mode: difference;
 }
 @media (max-width: 768px) {
+  .App .project-index {
+    padding-top: 56px;
+  }
+  .genre-bar {
+    top: 44px;
+    gap: 6px;
+  }
   .genre-btn {
-    font-size: 11px;
+    padding: 6px 12px 7px;
+    font-size: 12px;
   }
 }
