@@ -36,14 +36,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* 全体に薄いフィルムノイズを重ねる（以前の背景と同じ） */
+/* 全体に薄いフィルムノイズを重ねる */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   background-image: url('./Images/noise.jpg');
   background-repeat: repeat;
-  opacity: 0.05;
+  opacity: 0.04;
   pointer-events: none;
   z-index: 9999;
 }
@@ -52,11 +52,7 @@ code {
   font-family: var(--f-mono);
 }
 
-/* 地の色は html に置き、body は透明に（Bootstrap の白を打ち消しつつ、z-index:-1 の p5 背景を隠さない） */
 html {
-  background-color: var(--ink);
-}
-html body {
   background-color: transparent;
 }
 div {
@@ -406,223 +402,105 @@ nav ul li a,
   }
 }
 
-/* ホーム：代表作の写真を大きく縦に並べる（アーカイブ軸）
-   枠・影・色付きホバーなし。写真は無地の黒の上にそのまま置く */
+/* ホーム：ヒーロー＋ダイジェスト */
 .home {
   position: relative;
   min-height: 100vh;
-  padding: 120px 0 0;
 }
 
-.home-works {
-  list-style: none;
-  margin: 0;
-  padding: 0 32px;
-}
-
-.home-work {
+.home-hero {
+  height: 88vh;
   display: flex;
-  margin: 0 0 clamp(96px, 16vh, 200px);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
-.home-work--full  { justify-content: center; }
-.home-work--left  { justify-content: flex-start; }
-.home-work--right { justify-content: flex-end; }
 
-.home-work-link {
-  display: block;
-  color: var(--paper);
-  text-decoration: none;
+.home-body {
+  width: 80vw;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-bottom: 120px;
 }
-.home-work--full .home-work-link  { width: 100%; }
-.home-work--left .home-work-link,
-.home-work--right .home-work-link { width: min(64vw, 1100px); }
 
-.home-work-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 86vh;
-  object-fit: contain;
-  object-position: left top;
+.home-section {
+  margin-bottom: 120px;
 }
-.home-work--full .home-work-img { object-position: center top; }
-.home-work--right .home-work-img { object-position: right top; }
 
-.home-work-caption {
+.home-section-head {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  gap: 24px;
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--paper);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--paper);
+  padding-bottom: 10px;
+  margin-bottom: 32px;
 }
 
-.home-work-title {
+.home-section-head h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 1;
+  margin: 0;
+  color: var(--paper);
+  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
+}
+
+.home-more {
   font-family: var(--f-display);
   font-size: 15px;
-  font-weight: 500;
-}
-
-.home-work-meta {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  color: var(--paper);
+  text-decoration: none;
   white-space: nowrap;
+  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
+  transition: color 0.2s;
+}
+.home-more:hover {
+  color: var(--acid);
 }
 
-.home-work-link:hover .home-work-title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.home-index-link {
-  margin: 0 32px;
-  padding: 28px 0 140px;
-  border-top: 1px solid var(--paper);
-}
-.home-index-link a {
-  font-family: var(--f-display);
-  font-size: clamp(28px, 4vw, 56px);
-  font-weight: 500;
-  color: var(--paper);
-  text-decoration: none;
-}
-.home-index-link a:hover {
-  text-decoration: underline;
-  text-underline-offset: 8px;
-  text-decoration-thickness: 1px;
-}
-
-@media (max-width: 768px) {
-  .home { padding-top: 96px; }
-  .home-works { padding: 0 16px; }
-  .home-work { margin-bottom: 72px; }
-  .home-work--left .home-work-link,
-  .home-work--right .home-work-link { width: 86%; }
-  .home-index-link { margin: 0 16px; padding-bottom: 96px; }
-}
-
-/* ============================================================
-   Projects index（年表）
-   ============================================================ */
-.index-page {
-  min-height: 100vh;
-  padding: 140px 32px 140px;
-}
-
-.index-inner {
-  max-width: 1120px;
-}
-/* 右側のプレビュー画像と重ならないよう、PCでは表の幅をその分だけ空ける */
-@media (min-width: 1201px) {
-  .index-inner {
-    max-width: min(1120px, calc(100vw - 64px - min(30vw, 440px) - 48px));
-  }
-}
-
-.index-cols,
-.index-row {
+.home-about {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) 120px;
-  gap: 24px;
-  align-items: baseline;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 48px;
+  align-items: start;
 }
 
-.index-cols {
-  color: var(--paper);
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--paper);
-  margin-bottom: 56px;
-}
-
-.index-year {
-  margin-bottom: 64px;
-}
-
-.index-year-head {
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: clamp(44px, 6vw, 88px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  margin: 0;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--paper);
-  color: var(--paper);
-}
-
-.index-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.index-row {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--hair);
-  color: var(--paper);
-  text-decoration: none;
-}
-
-.index-date,
-.index-type {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.02em;
-}
-
-.index-title {
-  font-family: var(--f-display);
-  font-size: 17px;
-  font-weight: 500;
-}
-
-.index-row:hover .index-title,
-.index-row:focus-visible .index-title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* ホバー中の作品の画像を右側に固定表示（枠なし） */
-.index-preview {
-  position: fixed;
-  right: 32px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(30vw, 440px);
-  pointer-events: none;
-  z-index: 2;
-}
-.index-preview img {
-  display: block;
+.home-about-img {
   width: 100%;
   height: auto;
-  max-height: 60vh;
-  object-fit: contain;
 }
 
-@media (max-width: 1200px) {
-  .index-preview { display: none; }
+.home-about-role {
+  font-family: var(--f-display);
+  font-size: 15px;
+  color: var(--paper);
+  margin-bottom: 12px;
+  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
+}
+
+.home-section .perf-date {
+  font-size: 12px;
 }
 
 @media (max-width: 768px) {
-  .index-page { padding: 112px 16px 96px; }
-  .index-cols { display: none; }
-  .index-row {
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas:
-      "date title"
-      ". type";
-    row-gap: 2px;
-    gap: 4px 16px;
+  .home-hero {
+    height: 80vh;
   }
-  .index-date { grid-area: date; }
-  .index-title { grid-area: title; font-size: 16px; }
-  .index-type { grid-area: type; }
+  .home-body {
+    width: 100%;
+    padding: 0 20px 80px;
+  }
+  .home-section {
+    margin-bottom: 80px;
+  }
+  .home-about {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .home-section .perf-row {
+    grid-template-columns: 84px 1fr;
+  }
 }
 
 /* 旧ホーム用（未使用だが互換のため残す） */

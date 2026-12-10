@@ -32,10 +32,11 @@ import VJSystemv2 from "./components/Project/VJSystemv2";
 import GenerativeClock from "./components/Project/GenerativeClock";
 import GenerativeClockPage from "./components/Project/GenerativeClock/ClockPage";
 
-// 背景は以前（デザイン刷新前）の p5 の縦線。時計ページは独自の背景を描くので止める
+// 時計ページは独自の背景を描くので、サイト共通の背景は止める
 const SiteBackground = () => {
   const { pathname } = useLocation();
   if (pathname.startsWith("/Project/GenerativeClock/clock")) return null;
+  // 背景はデザイン刷新前の p5 の縦線（ベールなし）
   return <P5Background />;
 };
 

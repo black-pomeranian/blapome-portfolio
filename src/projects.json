@@ -3,144 +3,110 @@
         "src": "/images/GenerativeClock/KV.jpg",
         "alt": "ジェネラティブなコードアートを背景に時刻・気温・天気を表示するデジタル時計「Generative Clock」",
         "title": "Generative Clock",
-        "url": "/Project/GenerativeClock",
-        "date": "2026.11",
-        "type": "Web"
+        "url": "/Project/GenerativeClock"
     },
     {
         "src": "/images/VJSystemv2/vjSystem.gif",
         "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアv.2のUI画面",
         "title": "VJ System v.2",
-        "url": "/Project/VJSystemv2",
-        "date": "2026.01",
-        "type": "VJ"
+        "url": "/Project/VJSystemv2"
     },
     {
         "src": "/images/ALTerEGO/front.png",
         "alt": "Kommune 「ALTerEGO」ジャケットのデザイン",
         "title": "Kommune 「ALTerEGO」ジャケット",
-        "url": "/Project/AlterEgo",
-        "date": "2026.08",
-        "type": "Design"
+        "url": "/Project/AlterEgo"
     },
     {
         "src": "/images/spanditur/spanditur_1.png",
         "alt": "Spanditur",
         "title": "Spanditur",
-        "url": "/Project/Spanditur",
-        "date": "2026.08",
-        "type": "Tool"
+        "url": "/Project/Spanditur"
     },
     {
         "src": "/images/DOM-VJ/KV.jpg",
         "alt": "音楽に合わせてWebサイトのDOM要素が踊るChrome拡張「DOM-VJ」のキービジュアル",
         "title": "DOM-VJ",
-        "url": "/Project/DOM-VJ",
-        "date": "2026.05",
-        "type": "Web"
+        "url": "/Project/DOM-VJ"
     },
     {
         "src": "/images/DogDetection/DogDetection.png",
         "alt": "ニューラルネットワークとTouchDesignerによるリアルタイム犬検出システム「Dog Detection」の検出結果画面",
         "title": "Dog Detection",
-        "url": "/Project/DogDetection",
-        "date": "2026.03",
-        "type": "AI"
+        "url": "/Project/DogDetection"
     },
+
     {
         "src": "/images/Portfolio2/KV.png",
         "alt": "p5.js製の動く黒い影を背景にしたポートフォリオWebサイト更新のキービジュアル",
         "title": "Webサイトの更新",
-        "url": "/Project/Portfolio2",
-        "date": "2026.01",
-        "type": "Web"
+        "url": "/Project/Portfolio2"
     },
     {
         "src": "/images/r108/KV.png",
         "alt": "中目黒HVENのイベント「r108×A.O.R.B」向けに制作した90年代クラブフライヤー風の動画フライヤー",
         "title": "r108×A.O.R.B フライヤー",
-        "url": "/Project/r108",
-        "date": "2025.12",
-        "type": "Design"
+        "url": "/Project/r108"
     },
     {
         "src": "/images/Sticker/KV.png",
         "alt": "名刺代わりにも使えるBlack Pomeranianオリジナルステッカーのデザイン",
         "title": "ブラックポメラニアン ステッカー",
-        "url": "/Project/Sticker",
-        "date": "2025.10",
-        "type": "Design"
+        "url": "/Project/Sticker"
     },
     {
         "src": "/images/FFF_Reel/KV.png",
         "alt": "楽曲解析でエフェクトが変化する5 FEET FARMビジュアライザーリール動画のキービジュアル",
         "title": "5 FEET FARM リール動画",
-        "url": "/Project/FFF_Reel",
-        "date": "2025.06",
-        "type": "Movie"
+        "url": "/Project/FFF_Reel"
     },
     {
         "src": "/images/podcast/KV.png",
         "alt": "ポッドキャスト番組「ブラックポメラニアンの犬小屋」のカバーアート",
         "title": "ブラックポメラニアンの犬小屋",
-        "url": "/Project/Podcast",
-        "date": "2025.01",
-        "type": "Podcast"
+        "url": "/Project/Podcast"
     },
     {
         "src": "/images/DreamFootball/KV.png",
         "alt": "PS1風ローポリグラフィックスのUnity製PKサッカーゲーム「BENE Dream Football」のキービジュアル",
         "title": "DreamFootball",
-        "url": "/Project/DreamFootball",
-        "date": "2025.05",
-        "type": "Game"
+        "url": "/Project/DreamFootball"
     },
     {
         "src": "/images/FFF/FFF.png",
         "alt": "檻をモチーフにクロム質感を付与したクリエイティブコレクティブ「5 FEET FARM」のロゴデザイン",
         "title": "5 FEET FARM",
-        "url": "/Project/FFF",
-        "date": "2025.03",
-        "type": "Design"
+        "url": "/Project/FFF"
     },
     {
         "src": "/images/GenFC/GenFC1.webp",
         "alt": "ジェネラティブな手続きで柄が変化するサッカーユニフォーム「GenFC」",
         "title": "GenFC",
-        "url": "/Project/GenFC",
-        "date": "2024.07",
-        "type": "Design"
+        "url": "/Project/GenFC"
     },
     {
         "src": "/images/EN/EN_main.png",
         "alt": "自主開催DJパーティ「EN」の円の連なりを象ったメインビジュアル",
         "title": "EN",
-        "url": "/Project/EN",
-        "date": "2024.07",
-        "type": "Event"
+        "url": "/Project/EN"
     },
+
     {
         "src": "/images/LieofMemories/logo.jpg",
         "alt": "Stable DiffusionとLoRAで生成した画像を用いた対戦型カードゲーム「Lie of Memories」のロゴ",
         "title": "Lie of Memories",
-        "url": "/Project/LieofMemories",
-        "date": "2023.12",
-        "type": "Game"
+        "url": "/Project/LieofMemories"
     },
     {
         "src": "/images/VJSystem/UI.webp",
         "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアのUI画面",
         "title": "VJ System",
-        "url": "/Project/VJSystem",
-        "date": "2023.06",
-        "type": "VJ"
+        "url": "/Project/VJSystem"
     },
     {
         "src": "/images/Portfolio/site.png",
         "alt": "Black PomeranianポートフォリオWebサイト初期バージョンのスクリーンショット",
         "title": "Webサイト",
-        "url": "/Project/Portfolio",
-        "date": "2023",
-        "type": "Web"
+        "url": "/Project/Portfolio"
     }
 ]
