@@ -966,3 +966,53 @@ h1.project-title {
   color: var(--acid);
 }
 
+
+/* ============================================================
+   上部メニュー：細い黒帯にロゴと項目を均等配置（ポスター風）
+   ============================================================ */
+header .header-area {
+  height: 36px;
+  padding: 0 28px;
+  justify-content: space-between;
+}
+header .header-area .separator-line {
+  display: none;
+}
+header .title h3,
+.header-title {
+  font-size: 18px;
+  margin: 0;
+}
+nav ul li a,
+.header-link {
+  font-size: 14px;
+}
+
+@media (min-width: 769px) {
+  /* ロゴ・About・Project・Performance を帯の中で同じ間隔に並べる */
+  header .header-area .nav,
+  header .header-area .nav ul {
+    display: contents;
+  }
+  header .header-area .nav ul li {
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  header .header-area {
+    height: 44px;
+    padding: 0 20px;
+  }
+  header .title h3,
+  .header-title {
+    margin: 0;
+  }
+  .nav-toggle {
+    margin-right: 0;
+  }
+  /* Bootstrap の .nav { padding-left: 0 } に負けないように */
+  header .header-area .nav {
+    padding: 0 28px;
+  }
+}
