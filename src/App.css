@@ -859,9 +859,7 @@ h1.project-title {
   transition: background 0.2s;
 }
 
-.perf-row:hover {
-  background: rgba(173, 255, 47, 0.06);
-}
+/* 反転ブレンドで緑が紫に転ぶので、行ホバーの色付けはなし */
 
 .perf-date {
   font-family: var(--f-mono);
@@ -912,11 +910,11 @@ h1.project-title {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.6s ease, transform 0.6s ease;
-  will-change: opacity, transform;
 }
 .fade-item.in-view {
   opacity: 1;
-  transform: translateY(0);
+  /* none にして重なりコンテキストを作らない（文字の反転ブレンドを背景まで届かせるため） */
+  transform: none;
 }
 
 .fade-item .project-meta {
@@ -926,7 +924,7 @@ h1.project-title {
 }
 .fade-item.in-view .project-meta {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1024,4 +1022,15 @@ header .header-area .nav-toggle {
     font-weight: 400;
     letter-spacing: 0.02em;
   }
+}
+
+/* ============================================================
+   文字色を背景の反転色にする（白い縦線の上では黒、黒の上では白）
+   上部の黒帯（header）は対象外
+   ============================================================ */
+.home-title-text, .home-scroll, .home-section-head, .home-about-role,
+.profile-jp, .profile-en, .rubi, .about-title, .mail,
+.perf-year-head, .perf-row, .project-meta,
+h1.project-title, .date, .descliption-jp, .descliption-en, .credit {
+  mix-blend-mode: difference;
 }
