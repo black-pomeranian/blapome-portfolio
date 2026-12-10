@@ -45,22 +45,6 @@ function ProjectGrid({ limit, fullWidth = false, items }) {
   useEffect(() => {
     itemRefs.current = itemRefs.current.slice(0, projects.length);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    itemRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
     // ホバーできない端末（スマホ）では、画面中央に来たカードだけ色を戻す
     let centerObserver;
     if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
@@ -80,7 +64,6 @@ function ProjectGrid({ limit, fullWidth = false, items }) {
     }
 
     return () => {
-      observer.disconnect();
       if (centerObserver) centerObserver.disconnect();
     };
   }, [projects.length]);
@@ -94,7 +77,7 @@ function ProjectGrid({ limit, fullWidth = false, items }) {
           sm={fullWidth ? 12 : 10}
           md={fullWidth ? 6 : 5}
           key={index}
-          className="mb-4 fade-item"
+          className="mb-4"
           ref={(el) => (itemRefs.current[index] = el)}
         >
           <ProjectCard
