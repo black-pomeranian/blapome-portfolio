@@ -1446,7 +1446,7 @@ h1.project-title {
 @media (max-width: 768px) {
   .home-hero.vj {
     padding: 10px;
-    min-height: 640px;
+    min-height: 560px;
   }
   .vj-top,
   .vj-bottom {
@@ -1465,5 +1465,197 @@ h1.project-title {
     width: 40px;
     margin-left: auto;
     margin-right: 12px;
+  }
+}
+
+/* 右上のラック：FFT ｜ Audio in、その下に Output */
+.vj-top {
+  align-items: flex-start;
+}
+.vj-rack {
+  margin-left: auto;
+  display: grid;
+  grid-template-columns: 280px 240px;
+  grid-template-areas:
+    "scope audio"
+    ". params";
+  gap: 12px;
+  align-items: start;
+}
+.vj-rack .vj-scope { grid-area: scope; margin-left: 0; width: auto; }
+.vj-rack .vj-audio { grid-area: audio; width: auto; }
+.vj-rack .vj-params { grid-area: params; width: auto; }
+
+/* ============================================================
+   Layers（行をVJソフトのレイヤーに見立てる：名前 ｜ クリップ ｜ フェーダー）
+   ============================================================ */
+.layer {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 44px;
+  min-height: 112px;
+}
+.acc.is-open .layer {
+  border-bottom: 1px solid var(--fg);
+}
+.layer-head {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--bg);
+  color: var(--fg);
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.layer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.layer-head .acc-meta {
+  margin: 0;
+}
+.layer-toggle {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.layer-head:hover,
+.acc.is-open .layer-head {
+  background: var(--ink);
+  color: #fff;
+}
+.layer-head:hover .acc-mark,
+.acc.is-open .layer-head .acc-mark {
+  fill: #fff;
+}
+.layer-head:hover .acc-meta,
+.acc.is-open .layer-head .acc-meta,
+.acc.is-open .layer-toggle {
+  color: var(--acid);
+}
+
+.layer-clips {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-left: 1px solid var(--fg);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.clip {
+  flex: none;
+  width: 132px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  text-decoration: none;
+  background: var(--bg);
+}
+.clip-thumb {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg);
+}
+.clip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.3s;
+}
+.clip-big {
+  font-family: var(--f-mono);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.clip-title {
+  display: block;
+  padding: 3px 6px;
+  border-top: 1px solid var(--fg);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clip:hover .clip-thumb img {
+  filter: none;
+}
+.clip:hover .clip-title {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* 右端の縦フェーダー型メーター */
+.layer-out {
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--fg);
+}
+.layer-fader {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 72%;
+  border: 1px solid var(--fg);
+  overflow: hidden;
+}
+.layer-fader i {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom center;
+  background: repeating-linear-gradient(0deg, var(--fg) 0 3px, transparent 3px 5px);
+}
+
+@media (max-width: 1100px) {
+  .vj-rack {
+    grid-template-columns: 240px 220px;
+  }
+}
+@media (max-width: 900px) {
+  .vj-rack {
+    grid-template-columns: 1fr;
+    grid-template-areas: "audio" "params";
+  }
+}
+@media (max-width: 768px) {
+  .vj-rack {
+    margin-left: 0;
+    width: 100%;
+  }
+  .layer {
+    grid-template-columns: 104px minmax(0, 1fr) 28px;
+    min-height: 92px;
+  }
+  .layer-head {
+    padding: 8px 10px;
+  }
+  .layer-head .acc-meta {
+    display: none;
+  }
+  .layer-head .acc-label {
+    font-size: 13px;
+  }
+  .layer-head .acc-mark {
+    width: 16px;
+    height: 16px;
+  }
+  .clip {
+    width: 100px;
+  }
+  .layer-clips {
+    padding: 8px;
   }
 }

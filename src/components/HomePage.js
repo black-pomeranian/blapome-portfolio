@@ -147,6 +147,42 @@ const ContactPanel = () => (
   </address>
 );
 
+// 各レイヤーに並べるクリップ（VJソフトのクリップスロットに見立てる）
+const clipsFor = {
+  project: projectsData.slice(0, 8).map((p) => ({ key: p.url, to: p.url, img: `${process.env.PUBLIC_URL}${p.src}`, title: p.title })),
+  about: [
+    { key: 'profile', to: '/about', img: `${process.env.PUBLIC_URL}/images/profile.png`, title: 'Profile' },
+    { key: 'vj', to: '/about', big: 'VJ', title: 'Visual system' },
+    { key: 'dj', to: '/about', big: 'DJ', title: 'Techno / Bass' },
+    { key: 'code', to: '/about', big: '{ }', title: 'Code / Installation' },
+  ],
+  performance: latestShows.slice(0, 6).map((sh, i) => ({ key: `show-${i}`, to: '/performance', big: sh.date, title: `${sh.title} @ ${sh.location}` })),
+  contact: [
+    { key: 'ig', href: 'https://www.instagram.com/_black_pomeranian/', big: 'IG', title: '@_black_pomeranian' },
+    { key: 'gh', href: 'https://github.com/black-pomeranian', big: 'GH', title: 'black-pomeranian' },
+    { key: 'mail', href: 'mailto:info@black-pomeranian.com', big: '@', title: 'info@black-pomeranian.com' },
+  ],
+};
+
+const Clip = ({ to, href, img, big, title }) => {
+  const inner = (
+    <>
+      <span className="clip-thumb">
+        {img ? <img src={img} alt="" loading="lazy" /> : <span className="clip-big">{big}</span>}
+      </span>
+      <span className="clip-title">{title}</span>
+    </>
+  );
+  if (href) {
+    return (
+      <a className="clip" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {inner}
+      </a>
+    );
+  }
+  return <Link className="clip" to={to}>{inner}</Link>;
+};
+
 const sections = [
   { id: 'project', label: 'Project', meta: `${projectsData.length} works`, band: '--low', Panel: ProjectPanel },
   { id: 'about', label: 'About', meta: 'Programmer / VJ / DJ', band: '--mid', Panel: AboutPanel },
@@ -221,6 +257,12 @@ const HomePage = () => {
             <p className="vj-small">Tokyo {tokyo} JST</p>
           </div>
 
+          {/* 右上のラック：FFT ｜ Audio in、Audio in の下に Output */}
+          <div className="vj-rack">
+          <div className="vj-panel vj-scope">
+            <div className="vj-head"><span>FFT</span><span>128 bins</span></div>
+            <Scope engine={engine} />
+          </div>
           <div className="vj-panel vj-audio">
             <div className="vj-head">
               <span>Audio in</span>
@@ -248,19 +290,6 @@ const HomePage = () => {
               <input type="range" min="0.5" max="4" step="0.1" value={gain} onChange={(e) => setGain(Number(e.target.value))} disabled={mic !== 'on'} />
             </label>
           </div>
-
-          <div className="vj-panel vj-scope">
-            <div className="vj-head"><span>FFT</span><span>128 bins</span></div>
-            <Scope engine={engine} />
-          </div>
-        </div>
-
-        <div className="vj-bottom">
-          <div className="hero-statement">
-            <p className="hero-statement-jp" lang="ja"><span>音を、</span><span>コードで、</span><span>光にする。</span></p>
-            <p className="hero-statement-en" lang="en"><span>Real-time visuals for clubs, installations and the web.</span></p>
-          </div>
-
           <div className="vj-panel vj-params">
             <div className="vj-head"><span>Output</span><span>Layer 1</span></div>
             <div className="vj-modes" role="group" aria-label="Mode">
@@ -278,6 +307,7 @@ const HomePage = () => {
               Beat flash
             </button>
           </div>
+          </div>
         </div>
 
         {/* 視覚には表示されないが、検索エンジン・AI・スクリーンリーダーに人物概要を伝える */}
@@ -293,20 +323,31 @@ const HomePage = () => {
         const isOpen = open === id;
         return (
           <section key={id} className={`acc ${isOpen ? 'is-open' : ''}`}>
-            <h2 className="acc-head">
-              <button
-                type="button"
-                className="acc-row"
-                aria-expanded={isOpen}
-                aria-controls={`panel-${id}`}
-                onClick={() => setOpen(isOpen ? null : id)}
-              >
-                <span className="acc-label">{label}</span>
-                <span className="acc-meta">{meta}</span>
-                <span className="acc-meter" aria-hidden="true"><i style={{ transform: `scaleX(var(${band}, 0))` }} /></span>
-                <Mark kind={id} />
-              </button>
-            </h2>
+            {/* レイヤー：左に名前（押すと開く）、中央にクリップ、右にメーター */}
+            <div className="layer">
+              <h2 className="acc-head">
+                <button
+                  type="button"
+                  className="layer-head"
+                  aria-expanded={isOpen}
+                  aria-controls={`panel-${id}`}
+                  onClick={() => setOpen(isOpen ? null : id)}
+                >
+                  <span className="layer-top">
+                    <span className="acc-label">{label}</span>
+                    <Mark kind={id} />
+                  </span>
+                  <span className="acc-meta">{meta}</span>
+                  <span className="layer-toggle">{isOpen ? '▼ Close' : '▶ Open'}</span>
+                </button>
+              </h2>
+              <div className="layer-clips">
+                {clipsFor[id].map(({ key, ...c }) => <Clip key={key} {...c} />)}
+              </div>
+              <div className="layer-out" aria-hidden="true">
+                <span className="layer-fader"><i style={{ transform: `scaleY(var(${band}, 0))` }} /></span>
+              </div>
+            </div>
             <div id={`panel-${id}`} className="acc-panel" hidden={!isOpen}>
               <Panel />
             </div>
