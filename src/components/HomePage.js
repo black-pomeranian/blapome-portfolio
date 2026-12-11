@@ -82,7 +82,7 @@ const HomePage = () => {
         {/* プロジェクト */}
         <section className="home-section" aria-labelledby="home-project">
           <SectionHead id="home-project" title="Works" to="/works" linkLabel="All works" />
-          <ProjectGrid limit={6} fullWidth cols={3} />
+          <ProjectGrid limit={6} fullWidth cols={3} mobileCols={2} />
         </section>
 
         {/* パフォーマンス */}

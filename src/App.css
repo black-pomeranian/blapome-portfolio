@@ -1395,3 +1395,8 @@ header .header-area {
   .gflow-card { width: 64vw; margin-left: -32vw; }
 }
 
+/* TOP の Works はスマホでも 2 列なので、タイトルを小さく */
+@media (max-width: 768px) {
+  .home-section .project-card .project-title { font-size: 13px; line-height: 1.4; }
+  .home-section .project-meta { padding-top: 6px; }
+}
