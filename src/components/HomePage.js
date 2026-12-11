@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import WorksTabs from './WorksTabs';
+import ProjectGrid from './ProjectGrid';
 import { performanceData } from './Performance';
 import { GalleryFlow } from './Gallery';
 
@@ -82,7 +82,7 @@ const HomePage = () => {
         {/* プロジェクト */}
         <section className="home-section" aria-labelledby="home-project">
           <SectionHead id="home-project" title="Works" to="/works" linkLabel="All works" />
-          <WorksTabs />
+          <ProjectGrid limit={6} fullWidth cols={3} />
         </section>
 
         {/* パフォーマンス */}
