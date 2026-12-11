@@ -76,7 +76,7 @@ const HomePage = () => {
         {/* ギャラリー */}
         <section className="home-section" aria-labelledby="home-gallery">
           <SectionHead id="home-gallery" title="Gallery" to="/gallery" linkLabel="All gallery" />
-          <GalleryGrid limit={6} />
+          <GalleryGrid limit={10} />
         </section>
 
         {/* プロジェクト */}

@@ -117,10 +117,13 @@ export function GalleryGrid({ limit }) {
     [items.length]
   );
 
-  // 列の数（PC 3列、1024px以下 2列）
-  const [cols, setCols] = useState(3);
+  // 列の数（広い画面 5列 → 1280px以下 4列 → 1024px以下 3列 → 600px以下 2列）
+  const [cols, setCols] = useState(5);
   useEffect(() => {
-    const update = () => setCols(window.innerWidth <= 1024 ? 2 : 3);
+    const update = () => {
+      const w = window.innerWidth;
+      setCols(w <= 600 ? 2 : w <= 1024 ? 3 : w <= 1280 ? 4 : 5);
+    };
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
