@@ -802,6 +802,16 @@ h1.project-title {
   width: 50%;
 }
 
+/* 縦型動画：ページを開いた時点で全体が一画面に収まる高さにする（330px はヘッダーとタイトルの分） */
+.vertical-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: max(280px, calc(100vh - 330px));
+  max-height: max(280px, calc(100svh - 330px));
+  margin: 0 auto 8px;
+}
+
 /* ============================================================
    Performance
    ============================================================ */

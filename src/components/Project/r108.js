@@ -19,7 +19,7 @@ const r108 = () => {
         <section className="row mb-4 justify-content-center" aria-label="作品ギャラリー">
           <div className="col-12 col-md-8">
             <img src={`${process.env.PUBLIC_URL}/images/r108/KV.png`} alt="中目黒HVENで開催されたイベント「r108×A.O.R.B」の90年代クラブフライヤー風デザインの告知フライヤー" className="img-fluid small-image d-block mx-auto py-1 half-size" />
-            <video className="img-fluid small-image d-block mx-auto py-1 half-size" controls loop muted playsInline aria-label="過去のイベント写真をサンプリングしたノイズ映像による「r108×A.O.R.B」の動画フライヤー">
+            <video className="vertical-video" controls loop muted playsInline aria-label="過去のイベント写真をサンプリングしたノイズ映像による「r108×A.O.R.B」の動画フライヤー">
               <source src={`${process.env.PUBLIC_URL}/images/r108/r108_flyer_1203.mp4`} type="video/mp4" />
               お使いのブラウザは動画タグに対応していません。
             </video>
