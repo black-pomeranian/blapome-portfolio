@@ -32,7 +32,8 @@ function ProjectCard({ image, active, onActive }) {
 // プロジェクトのカード一覧（Project ページとホームのダイジェストで共用）
 // limit を渡すと先頭（最新）から指定件数だけ表示する。fullWidth で親の幅いっぱいに並べる
 // items を渡すとその一覧を表示（Project ページのジャンル絞り込み用）
-function ProjectGrid({ limit, fullWidth = false, items }) {
+// cols を渡すと PC での列数、mobileCols でスマホでの列数を指定（既定は PC 2 列・スマホ 1 列）
+function ProjectGrid({ limit, fullWidth = false, items, cols = 2, mobileCols = 1 }) {
   const source = items || projectsData;
   const projects = (limit ? source.slice(0, limit) : source).map(img => ({
     ...img,
@@ -69,13 +70,13 @@ function ProjectGrid({ limit, fullWidth = false, items }) {
   }, [projects.length]);
 
   return (
-    <Row as="ul" className="gx-4 gy-4 justify-content-center" style={{ listStyle: 'none', paddingLeft: 0, marginBottom: 0 }}>
+    <Row as="ul" className={`${mobileCols > 1 ? 'gx-2 gx-md-4' : 'gx-4'} gy-4 justify-content-center`} style={{ listStyle: 'none', paddingLeft: 0, marginBottom: 0 }}>
       {projects.map((image, index) => (
         <Col
           as="li"
-          xs={fullWidth ? 12 : 10}
-          sm={fullWidth ? 12 : 10}
-          md={fullWidth ? 6 : 5}
+          xs={fullWidth ? 12 / mobileCols : 10}
+          sm={fullWidth ? 12 / mobileCols : 10}
+          md={fullWidth ? 12 / cols : 5}
           key={index}
           className="mb-4"
           ref={(el) => (itemRefs.current[index] = el)}

@@ -1196,3 +1196,207 @@ header .header-area {
 .glitch-canvas.is-on {
   opacity: 1;
 }
+
+/* ============================================================
+   Gallery：画像・動画を段組みで並べ、クリックで拡大表示するだけ
+   ============================================================ */
+.App .gallery-page {
+  min-height: 100vh;
+  padding-top: 76px;
+  padding-bottom: 120px;
+}
+.gallery-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.gallery-col {
+  flex: 1 1 0;
+  min-width: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.gallery-cell {
+  margin-bottom: 6px;
+}
+.gallery-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.gallery-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+.gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-play {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 12px;
+  color: var(--paper);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .App .gallery-page { padding-top: 60px; }
+  .gallery-grid { gap: 4px; }
+  .gallery-cell { margin-bottom: 4px; }
+}
+
+/* 拡大表示 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 8, 0.94);
+  cursor: zoom-out;
+}
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+}
+.lightbox-media {
+  display: block;
+  max-width: 86vw;
+  max-height: 82vh;
+  max-height: 82svh;
+  width: auto;
+  height: auto;
+}
+.lightbox-caption {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--paper);
+}
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  font-family: var(--f-display);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--paper);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  color: var(--acid);
+}
+.lightbox-close { top: 16px; right: 16px; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); }
+.lightbox-nav.is-prev { left: 12px; }
+.lightbox-nav.is-next { right: 12px; }
+@media (max-width: 768px) {
+  .lightbox-media { max-width: 100vw; max-height: 76vh; max-height: 76svh; }
+  .lightbox-nav { top: auto; bottom: 20px; transform: none; }
+}
+.lightbox:focus,
+.lightbox button:focus:not(:focus-visible) {
+  outline: none;
+}
+/* ギャラリーの動画：ホバー中だけサムネイルの上で再生 */
+.gallery-hover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.gallery-hover-video.is-on {
+  opacity: 1;
+}
+
+/* TOP のギャラリー：立体的に重なった帯（カバーフロー） */
+.gflow {
+  position: relative;
+  height: min(40vw, 520px);
+  perspective: 1400px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.gflow-track {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+.gflow-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(40vw, 520px);
+  height: 100%;
+  margin-left: calc(min(40vw, 520px) / -2);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.gflow-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+}
+.gflow-btn img,
+.gflow-btn video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gflow-caption {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px 0 0;
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+@media (max-width: 768px) {
+  .gflow { height: 64vw; }
+  .gflow-card { width: 64vw; margin-left: -32vw; }
+}
+
+/* TOP の Works はスマホでも 2 列なので、タイトルを小さく */
+@media (max-width: 768px) {
+  .home-section .project-card .project-title { font-size: 13px; line-height: 1.4; }
+  .home-section .project-meta { padding-top: 6px; }
+}

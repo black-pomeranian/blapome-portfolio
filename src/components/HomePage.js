@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProjectGrid from './ProjectGrid';
 import { performanceData } from './Performance';
+import { GalleryFlow } from './Gallery';
 
 // ホームに載せる最新の出演（年をまたいで新しい順に）
 const latestShows = performanceData
@@ -72,10 +73,16 @@ const HomePage = () => {
           </div>
         </section>
 
+        {/* ギャラリー */}
+        <section className="home-section" aria-labelledby="home-gallery">
+          <SectionHead id="home-gallery" title="Gallery" to="/gallery" linkLabel="All gallery" />
+          <GalleryFlow />
+        </section>
+
         {/* プロジェクト */}
         <section className="home-section" aria-labelledby="home-project">
           <SectionHead id="home-project" title="Works" to="/works" linkLabel="All works" />
-          <ProjectGrid limit={4} fullWidth />
+          <ProjectGrid limit={6} fullWidth cols={3} mobileCols={2} />
         </section>
 
         {/* パフォーマンス */}

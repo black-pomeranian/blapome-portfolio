@@ -8,6 +8,7 @@ import HomePage from "./components/HomePage";
 import Project from "./components/Project";
 import About from "./components/About";
 import Performance from "./components/Performance";
+import Gallery from "./components/Gallery";
 import ProjectTemplate from "./components/Project/ProjectTemplate";
 import Portfolio from "./components/Project/Portfolio";
 import VJSystem from "./components/Project/VJSystem";
@@ -52,6 +53,7 @@ function App() {
         <Routes>
           <Route path="/" element={<><Header /><HomePage /></>} />
           <Route path="/about" element={<><Header /><About /></>} />
+          <Route path="/gallery" element={<><Header /><Gallery /></>} />
           <Route path="/performance" element={<><Header /><Performance /></>} />
           <Route path="/works" element={<><Header /><Project /></>} />
           <Route path="/works/ProjectTemplate" element={<><Header /><ProjectTemplate /></>} />
