@@ -19,7 +19,7 @@ function GalleryItem({ item, onOpen }) {
       onMouseLeave={() => setActive(false)}
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
-      aria-label={`${item.title}（${item.year}）を拡大表示`}
+      aria-label={`${item.title}（${item.date || item.year}）を拡大表示`}
     >
       <span className="gallery-thumb" style={{ aspectRatio: `${item.width} / ${item.height}` }}>
         <img ref={imgRef} src={url(isVideo ? item.poster : item.src)} alt={item.alt} loading="lazy" />
@@ -64,7 +64,7 @@ function Lightbox({ items, index, onClose, onMove }) {
       className="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={`${item.title}（${item.year}）`}
+      aria-label={`${item.title}（${item.date || item.year}）`}
       onClick={onClose}
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
@@ -98,7 +98,7 @@ function Lightbox({ items, index, onClose, onMove }) {
         )}
         <figcaption className="lightbox-caption">
           <span>{item.title}</span>
-          <span>{item.year}</span>
+          <span>{item.date || item.year}</span>
         </figcaption>
       </figure>
     </div>
