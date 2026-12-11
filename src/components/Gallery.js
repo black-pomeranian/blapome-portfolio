@@ -195,6 +195,116 @@ export function GalleryGrid({ limit }) {
   );
 }
 
+// TOP 用：立体的に重なった帯（カバーフロー）。マウスの横位置に合わせて、右にあれば右側の作品が中央に出てくる
+// スマホは左右にドラッグして送る。中央の作品をクリックすると拡大表示、横の作品をクリックするとその作品が中央に来る
+// 中央に来た動画だけ音なしで再生する
+export function GalleryFlow({ limit = 15 }) {
+  const items = galleryData.slice(0, limit);
+  const n = items.length;
+  const stageRef = useRef(null);
+  // 最初は真ん中の作品を中央に
+  const target = useRef((n - 1) / 2);
+  const current = useRef((n - 1) / 2);
+  const [pos, setPos] = useState((n - 1) / 2);
+  const [openIdx, setOpenIdx] = useState(-1);
+  const drag = useRef(null);
+
+  // 目標位置へなめらかに寄せる
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const d = target.current - current.current;
+      if (Math.abs(d) > 0.001) {
+        current.current += d * 0.12;
+        setPos(current.current);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const clamp = (v) => Math.max(0, Math.min(n - 1, v));
+
+  const onMouseMove = (e) => {
+    const r = stageRef.current.getBoundingClientRect();
+    const t = (e.clientX - r.left) / r.width;
+    target.current = clamp(t * (n - 1));
+  };
+  const onTouchStart = (e) => {
+    drag.current = { x: e.touches[0].clientX, start: target.current, moved: false };
+  };
+  const onTouchMove = (e) => {
+    if (!drag.current) return;
+    const dx = e.touches[0].clientX - drag.current.x;
+    if (Math.abs(dx) > 6) drag.current.moved = true;
+    target.current = clamp(drag.current.start - dx / 90);
+  };
+  const onTouchEnd = () => {
+    if (!drag.current) return;
+    target.current = Math.round(target.current);
+    drag.current = null;
+  };
+
+  const center = Math.round(pos);
+  const close = useCallback(() => setOpenIdx(-1), []);
+  const move = useCallback((d) => setOpenIdx((i) => (i < 0 ? i : (i + d + n) % n)), [n]);
+
+  return (
+    <>
+      <div
+        ref={stageRef}
+        className="gflow"
+        onMouseMove={onMouseMove}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
+        <ul className="gflow-track">
+          {items.map((item, i) => {
+            const d = i - pos;
+            const a = Math.abs(d);
+            if (a > 6) return null;
+            const s = Math.sign(d);
+            const near = Math.min(a, 1);
+            // 中央から1枚目までは大きく離し、それより外側は詰めて重ねる
+            const x = s * (near * 46 + Math.max(a - 1, 0) * 17); // 中央カードの幅に対する%
+            const style = {
+              transform: `translateX(${x}%) translateZ(${-near * 160}px) rotateY(${-s * near * 52}deg)`,
+              zIndex: 100 - Math.round(a * 10),
+            };
+            const isVideo = item.type === 'video';
+            return (
+              <li key={item.id} className="gflow-card" style={style}>
+                <button
+                  type="button"
+                  className="gflow-btn"
+                  onClick={() => {
+                    if (drag.current && drag.current.moved) return;
+                    if (i === center) setOpenIdx(i);
+                    else target.current = i;
+                  }}
+                  aria-label={`${item.title}（${item.date || item.year}）${i === center ? 'を拡大表示' : 'を中央に表示'}`}
+                >
+                  <img src={url(isVideo ? item.poster : item.src)} alt={item.alt} loading="lazy" />
+                  {isVideo && i === center && (
+                    <video key={item.id} src={url(item.src)} muted loop playsInline autoPlay aria-hidden="true" />
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <p className="gflow-caption">
+        <span>{items[center].title}</span>
+        <span>{items[center].date || items[center].year}</span>
+      </p>
+      {openIdx >= 0 && <Lightbox items={items} index={openIdx} onClose={close} onMove={move} />}
+    </>
+  );
+}
+
 function Gallery() {
   return (
     <main className="container gallery-page">

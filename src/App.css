@@ -1332,3 +1332,63 @@ header .header-area {
 .gallery-hover-video.is-on {
   opacity: 1;
 }
+
+/* TOP のギャラリー：立体的に重なった帯（カバーフロー） */
+.gflow {
+  position: relative;
+  height: min(40vw, 520px);
+  perspective: 1400px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.gflow-track {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+.gflow-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(40vw, 520px);
+  height: 100%;
+  margin-left: calc(min(40vw, 520px) / -2);
+  transform-origin: 50% 50%;
+}
+.gflow-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+}
+.gflow-btn img,
+.gflow-btn video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gflow-caption {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px 0 0;
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+@media (max-width: 768px) {
+  .gflow { height: 64vw; }
+  .gflow-card { width: 64vw; margin-left: -32vw; }
+}
