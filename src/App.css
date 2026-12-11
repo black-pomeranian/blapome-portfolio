@@ -1399,6 +1399,10 @@ header .header-area {
    TOP の Works：白いタブ付きフォルダ。タブにマウスを乗せると切り替わる
    ============================================================ */
 .wfolder {
+  position: relative;
+  /* タブ・フォルダの重なり順をこの中だけに閉じ込め、上部メニューより手前に出ないようにする */
+  isolation: isolate;
+  z-index: 0;
   color: var(--ink);
 }
 .wfolder-tabs {
