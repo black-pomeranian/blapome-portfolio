@@ -32,18 +32,21 @@ const Oisui = () => {
         <section className="row justify-content-center" aria-label="作品説明">
           <div className="descliption-jp col-12 col-md-8" lang="ja">
             <p>
-              （説明文：準備中）<br></br>
+              西荻窪のオイシイ水餃子クラブの1周年イベントのフライヤーを作成し、イベントを実施した。<br></br>
+              水餃子の3Dをモデリングし、それをもとに画像と動画を作成した。
             </p>
           </div>
           <div className="descliption-en col-12 col-md-8" lang="en">
             <p>
-              (Description: TBD)<br></br>
+              Designed the flyer for the 1st anniversary event of Oishii Suigyoza Club, a boiled-dumpling restaurant in Nishi-Ogikubo, and took part in running the event.<br></br>
+              Modeled a boiled dumpling in 3D and created the images and videos based on it.<br></br>
             </p>
           </div>
           <footer className="credit col-12 col-md-8 py-2">
             <p>
               Credit<br></br>
-              デザイン：Black Pomeranian<br></br>
+              Graphic：Black Pomeranian<br></br>
+              Design：岩谷虎之介<br></br>
             </p>
           </footer>
         </section>
