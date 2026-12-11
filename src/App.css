@@ -129,7 +129,7 @@ header .header-area {
   height: 84px;
   position: fixed;
   z-index: 3;
-  background: linear-gradient(to bottom, rgba(8, 8, 8, 0.9), rgba(8, 8, 8, 0));
+  background: var(--ink);
 }
 
 .separator-line {
@@ -383,7 +383,6 @@ nav ul li a,
   color: var(--paper);
   background: none;
   border: none;
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
   transition: color 0.2s;
 }
 
@@ -409,7 +408,9 @@ nav ul li a,
 }
 
 .home-hero {
-  height: 88vh;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -443,7 +444,6 @@ nav ul li a,
   line-height: 1;
   margin: 0;
   color: var(--paper);
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
 }
 
 .home-more {
@@ -452,7 +452,6 @@ nav ul li a,
   color: var(--paper);
   text-decoration: none;
   white-space: nowrap;
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
   transition: color 0.2s;
 }
 .home-more:hover {
@@ -476,7 +475,6 @@ nav ul li a,
   font-size: 15px;
   color: var(--paper);
   margin-bottom: 12px;
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
 }
 
 .home-section .perf-date {
@@ -485,7 +483,8 @@ nav ul li a,
 
 @media (max-width: 768px) {
   .home-hero {
-    height: 80vh;
+    height: 100vh;
+    height: 100svh;
   }
   .home-body {
     width: 100%;
@@ -501,6 +500,36 @@ nav ul li a,
   .home-section .perf-row {
     grid-template-columns: 84px 1fr;
   }
+}
+
+/* ヒーロー下部のスクロール案内 */
+.home-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  text-decoration: none;
+}
+.home-scroll-arrow {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+  animation: home-scroll-bob 1.8s ease-in-out infinite;
+}
+@keyframes home-scroll-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-scroll-arrow { animation: none; }
 }
 
 /* 旧ホーム用（未使用だが互換のため残す） */
@@ -540,8 +569,6 @@ nav ul li a,
 
 .about-figure img {
   border-radius: 0;
-  outline: 1px solid var(--hair);
-  outline-offset: 8px;
 }
 
 .profile-jp {
@@ -615,7 +642,7 @@ nav ul li a,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
+
 }
 
 .img-rounded {
@@ -634,9 +661,6 @@ nav ul li a,
   pointer-events: none;
 }
 
-.project-card:hover .card-aspect-ratio img {
-  transform: scale(1.03);
-}
 .project-card:hover .image-overlay {
   box-shadow: inset 0 0 0 1px var(--hair);
 }
@@ -830,9 +854,7 @@ h1.project-title {
   transition: background 0.2s;
 }
 
-.perf-row:hover {
-  background: rgba(173, 255, 47, 0.06);
-}
+/* 反転ブレンドで緑が紫に転ぶので、行ホバーの色付けはなし */
 
 .perf-date {
   font-family: var(--f-mono);
@@ -877,39 +899,6 @@ h1.project-title {
 }
 
 /* ============================================================
-   Fade-in on scroll (Project.js)
-   ============================================================ */
-.fade-item {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  will-change: opacity, transform;
-}
-.fade-item.in-view {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.fade-item .project-meta {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.5s ease 0.08s, transform 0.5s ease 0.08s;
-}
-.fade-item.in-view .project-meta {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-item,
-  .fade-item .project-meta {
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
-  }
-}
-
-/* ============================================================
    Image integration（画像を背景になじませる）
    ============================================================ */
 /* 通常時：モノクロ＋背景と同じ縦線スクリーンで、白黒のオプアートと同じ素材感にする。
@@ -919,7 +908,6 @@ h1.project-title {
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(90deg, rgba(8, 8, 8, 0.45) 0 1px, transparent 1px 4px);
-  transition: opacity 0.5s;
 }
 .card-aspect-ratio img {
   filter: grayscale(1) contrast(1.15) brightness(0.8);
@@ -937,10 +925,285 @@ h1.project-title {
   color: var(--acid);
 }
 
-/* 背景が明るくなった分、本文の可読性を影で補う */
-.profile-jp, .profile-en, .descliption-jp, .descliption-en, .credit, .rubi,
-.perf-row, .project-meta, .home-title-text, .about-title, h1.project-title, .perf-year-head {
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
+
+/* ============================================================
+   上部メニュー：細い黒帯にロゴと項目を均等配置（ポスター風）
+   ============================================================ */
+header .header-area {
+  height: 36px;
+  padding: 0 28px;
+  justify-content: space-between;
+}
+header .header-area .separator-line {
+  display: none;
+}
+header .title h3,
+.header-title {
+  font-size: 18px;
+  margin: 0;
+}
+nav ul li a,
+.header-link {
+  font-size: 14px;
+}
+
+/* ロゴ・About・Project・Performance を帯の中で同じ間隔に並べる（PC・スマホ共通） */
+header .header-area .nav,
+header .header-area .nav ul {
+  display: contents;
+}
+header .header-area .nav {
+  /* スマホ用だった全画面メニューの設定を打ち消す */
+  visibility: visible;
+  opacity: 1;
+}
+header .header-area .nav ul li {
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  border: 0;
+}
+header .header-area .nav-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  header .header-area {
+    padding: 0 16px;
+  }
+  header .title h3,
+  .header-title {
+    font-size: 15px;
+  }
+  header .header-area .nav ul li a {
+    display: inline;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ============================================================
+   文字色を背景の反転色にする（白い縦線の上では黒、黒の上では白）
+   上部の黒帯（header）は対象外
+   ============================================================ */
+.home-title-text, .home-scroll, .home-section-head, .home-about-role,
+.profile-jp, .profile-en, .rubi, .about-title, .mail,
+.perf-year-head, .perf-row, .project-meta,
+h1.project-title, .date, .descliption-jp, .descliption-en, .credit {
+  mix-blend-mode: difference;
+}
+
+/* 上部の帯の文字は白。ホバー中・表示中のページはサイトの黄緑 */
+header .title h3,
+.header-title,
+nav ul li a,
+.header-link {
+  color: var(--paper);
+}
+header .title:hover h3,
+.header-link:hover,
+.header-link.active {
+  color: var(--acid);
+}
+
+/* ============================================================
+   コンテンツの左右端を上部の帯の文字（ロゴ左端〜Performance右端）にそろえる
+   ============================================================ */
+:root {
+  --gutter: 28px;
+}
+@media (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+header .header-area {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+/* Bootstrap の .container（後から読み込まれる）に負けないよう .App を前に付ける */
+.App .container,
+.App .container-fluid {
+  width: 100%;
+  max-width: none;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.App .home-body {
+  width: 100%;
+  max-width: none;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.App .perf-inner {
+  max-width: none;
+}
+.App .project {
+  padding: 0;
+}
+/* 作品ページの中央寄せ 8/12 カラムを全幅に */
+.App .project .col-md-8 {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ============================================================
+   About：スクロールしないよう、プロフィール画像を画面の高さに収める
+   ============================================================ */
+@media (min-width: 768px) {
+  .App .about-page {
+    height: 100vh;
+    height: 100svh;
+    padding-top: 76px;
+    padding-bottom: 40px;
+  }
+  .about-page > article {
+    height: 100%;
+    min-height: 0;
+  }
+  /* 画像（正方形）の一辺 = 横幅の半分と、上下の余白を除いた画面の高さの小さい方 */
+  .about-page .about-figure {
+    flex: 0 0 auto;
+    width: min(50%, calc(100svh - 116px));
+  }
+  .about-page .about-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .about-page > article > section {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+@media (max-width: 767px) {
+  /* スマホは縦に並べてページをスクロール。画像は画面の横幅いっぱい（左右の余白まで） */
+  .about-page .about-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* 狭い画面で名前（改行なし）がはみ出して横スクロールが出ないように */
+  .about-page .about-title {
+    font-size: min(40px, 10.5vw);
+  }
+}
+
+/* About の連絡先・SNS（文字で縦に3行） */
+.about-links ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.about-links li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 6px 0;
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+.about-links-label {
+  font-size: 12px;
+}
+.about-links a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* スクロールしたら Scroll ↓ をフェードアウト */
+.home-scroll {
+  transition: opacity 0.4s ease;
+}
+.home-scroll.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Project：ジャンル絞り込み（丸いボタン、左寄せ）
+   最初はメニューと最初の画像の間。スクロールするとメニューの下に貼り付く
+   ============================================================ */
+.App .project-index {
+  height: auto;
+  min-height: 100vh;
+  padding-top: 60px;
+}
+.genre-bar {
+  position: sticky;
+  top: 48px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.genre-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 7px 18px 8px;
+  border: 1px solid var(--paper);
+  border-radius: 999px;
+  background: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.genre-btn:hover {
+  border-color: var(--acid);
+}
+.genre-btn.is-active {
+  background: var(--acid);
+  border-color: var(--acid);
+  color: var(--ink);
+}
+.genre-empty {
+  font-family: var(--f-display);
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+@media (max-width: 768px) {
+  .App .project-index {
+    padding-top: 56px;
+  }
+  .genre-bar {
+    top: 44px;
+    gap: 6px;
+  }
+  .genre-btn {
+    padding: 6px 12px 7px;
+    font-size: 12px;
+  }
+}
+
+/* ============================================================
+   作品カードの選択時グリッチ（GlitchCanvas）。画像の上に重ねたキャンバス
+   ============================================================ */
+.glitch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.glitch-canvas.is-on {
+  opacity: 1;
 }
 
 /* ============================================================

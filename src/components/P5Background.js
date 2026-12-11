@@ -1,7 +1,9 @@
 import React, { useRef, useEffect } from 'react';
 import p5 from 'p5';
 
-const sketch = (p) => {
+// squares: 黄緑の四角（DOM要素）。本文の文字が反転ブレンドで黄緑を拾わないよう、
+// キャンバスではなく本文より手前の別レイヤーに置き、位置だけここから動かす
+const makeSketch = (squares) => (p) => {
   let targetX, targetY;
   let tx = 0;
   let ty = 10000;
@@ -18,11 +20,13 @@ const sketch = (p) => {
     p.rectMode(p.CENTER);
     const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
     isMobile = p.windowWidth <= 768 || /Mobi|Android|iPhone|iPad|iPod/.test(ua);
-    p.background(250);
+    p.background(isMobile ? 50 : 250);
   };
 
   p.draw = () => {
-    p.background(250); // スマホもPCと同じ明るさ
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    isMobile = p.windowWidth <= 768 || /Mobi|Android|iPhone|iPad|iPod/.test(ua);
+    p.background(isMobile ? 50 : 250); // 軽いフェード効果
 
     targetX = p.noise(tx) * p.width;
     targetY = p.noise(ty) * p.height;
@@ -40,67 +44,46 @@ const sketch = (p) => {
       virtualMouseY = p.mouseY;
     }
 
-    const spacing = 15;
-    const segmentSize = 15;
-    const maxWeight = 12;
-    const minWeight = 0.5;
-    const effectRadius = p.width / 2;
-    const maxTotal = maxWeight * 1.5;
-    const k = maxWeight / effectRadius;
-    const w = p.width;
-    const h = p.height;
+    let spacing = 15;
+    let segmentSize = 15;
+    let maxWeight = 12;
+    let minWeight = 0.5;
+    let effectRadius = p.width / 2;
 
-    // 高速化：線を1本ずつ p.line + strokeWeight で描く代わりに、
-    // 各列を「太さが上下で変わる1つの多角形」としてまとめ、全列を1回の fill で描く。
-    // （p5 の関数呼び出しと描画命令の数が数千回 → 1回になる）
-    const ctx = p.drawingContext;
-    const rows = Math.floor(h / segmentSize) + 2;
-    const half = new Float32Array(rows);
-    ctx.beginPath();
-    for (let x = 0; x <= w; x += spacing) {
-      const dxm = x - virtualMouseX;
-      const dxr = x - targetX;
-      for (let r = 0; r < rows; r++) {
-        const y = r * segmentSize;
-        const dym = y - virtualMouseY;
-        const dyr = y - targetY;
-        const t = maxWeight * 2 + minWeight
-          - k * (Math.sqrt(dxm * dxm + dym * dym) + Math.sqrt(dxr * dxr + dyr * dyr));
-        half[r] = (t < minWeight ? minWeight : t > maxTotal ? maxTotal : t) / 2;
+    p.stroke(0);
+    for (let x = 0; x <= p.width; x += spacing) {
+      for (let y = 0; y <= p.height; y += segmentSize) {
+        let dMouse = p.dist(x, y, virtualMouseX, virtualMouseY);
+        let dRandom = p.dist(x, y, targetX, targetY);
+
+        let weightMouse = p.map(dMouse, 0, effectRadius, maxWeight, 0);
+        let weightRandom = p.map(dRandom, 0, effectRadius, maxWeight, 0);
+
+        let totalWeight = p.constrain(weightMouse + weightRandom + minWeight, minWeight, maxWeight * 1.5);
+
+        if (totalWeight > 0.1) {
+          p.strokeWeight(totalWeight);
+          p.line(x, y, x, y + segmentSize);
+        }
       }
-      ctx.moveTo(x - half[0], 0);
-      for (let r = 1; r < rows; r++) ctx.lineTo(x - half[r], r * segmentSize);
-      for (let r = rows - 1; r >= 0; r--) ctx.lineTo(x + half[r], r * segmentSize);
-      ctx.closePath();
     }
-    ctx.fillStyle = '#000';
-    ctx.fill();
 
-    // 2つの焦点を細い十字線で示す
-    drawMarker(virtualMouseX, virtualMouseY);
-    drawMarker(targetX, targetY);
-  };
-
-  const drawMarker = (x, y) => {
-    const arm = 14;
-    p.stroke(173, 255, 47);
-    p.strokeWeight(1.5);
-    p.line(x - arm, y, x - 4, y);
-    p.line(x + 4, y, x + arm, y);
-    p.line(x, y - arm, x, y - 4);
-    p.line(x, y + 4, x, y + arm);
+    const place = (el, x, y) => {
+      if (el) el.style.transform = `translate(${x - 10}px, ${y - 10}px)`;
+    };
+    place(squares.current[0], virtualMouseX, virtualMouseY);
+    place(squares.current[1], targetX, targetY);
   };
 
   p.windowResized = () => {
     p.resizeCanvas(p.windowWidth, p.windowHeight);
-    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-    isMobile = p.windowWidth <= 768 || /Mobi|Android|iPhone|iPad|iPod/.test(ua);
   };
 };
 
 const P5Background = () => {
   const canvasRef = useRef(null);
   const p5InstanceRef = useRef(null);
+  const squaresRef = useRef([]);
 
   useEffect(() => {
     // react-snap によるプリレンダリング中はキャンバスを生成しない
@@ -109,7 +92,7 @@ const P5Background = () => {
       return;
     }
     if (canvasRef.current && !p5InstanceRef.current) {
-      p5InstanceRef.current = new p5(sketch, canvasRef.current);
+      p5InstanceRef.current = new p5(makeSketch(squaresRef), canvasRef.current);
     }
 
     return () => {
@@ -120,14 +103,32 @@ const P5Background = () => {
     };
   }, []);
 
+  const squareStyle = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 20,
+    height: 20,
+    background: 'rgba(173, 255, 47, 0.59)',
+    transform: 'translate(-100px, -100px)',
+  };
+
   return (
-    <div
-      ref={canvasRef}
-      className="fixed inset-0 bg-transparent overflow-hidden"
-      // blur は GPU 合成で処理される CSS filter でかける（canvas 側の ctx.filter は重い）。
-      // 画面端がぼけて透けないよう少し拡大しておく
-      style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: -1, filter: 'blur(12px)', transform: 'scale(1.06)' }}
-    />
+    <>
+      <div
+        ref={canvasRef}
+        className="fixed inset-0 bg-transparent overflow-hidden"
+        style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: -1 }}
+      />
+      {/* 黄緑の四角は本文より手前（上部の帯よりは奥）に置き、文字の反転の対象から外す */}
+      <div
+        aria-hidden="true"
+        style={{ position: 'fixed', inset: 0, zIndex: 2, pointerEvents: 'none', overflow: 'hidden' }}
+      >
+        <div ref={(el) => (squaresRef.current[0] = el)} style={squareStyle} />
+        <div ref={(el) => (squaresRef.current[1] = el)} style={squareStyle} />
+      </div>
+    </>
   );
 };
 
