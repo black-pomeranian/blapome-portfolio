@@ -18,13 +18,26 @@ const Oisui = () => {
         {/* 画像 */}
         <section className="row mb-4 justify-content-center" aria-label="作品ギャラリー">
           <div className="col-12 col-md-8">
-            <img src={`${process.env.PUBLIC_URL}/images/Oisui/8722_0.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid small-image d-block mx-auto py-1 half-size" loading="lazy" />
-            <img src={`${process.env.PUBLIC_URL}/images/Oisui/8723_0.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid small-image d-block mx-auto py-1 half-size" loading="lazy" />
-            <img src={`${process.env.PUBLIC_URL}/images/Oisui/8724_0.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid small-image d-block mx-auto py-1 half-size" loading="lazy" />
-            <img src={`${process.env.PUBLIC_URL}/images/Oisui/8725_0.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid small-image d-block mx-auto py-1 half-size" loading="lazy" />
-            <img src={`${process.env.PUBLIC_URL}/images/Oisui/8726_0.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid small-image d-block mx-auto py-1 half-size" loading="lazy" />
-            <img src={`${process.env.PUBLIC_URL}/images/Oisui/8727_0.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid small-image d-block mx-auto py-1 half-size" loading="lazy" />
-            <img src={`${process.env.PUBLIC_URL}/images/Oisui/8728_0.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid small-image d-block mx-auto py-1 half-size" loading="lazy" />
+            <div className="row g-2">
+              <div className="col-4">
+                <img src={`${process.env.PUBLIC_URL}/images/Oisui/oisui1-1.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid d-block w-100" loading="lazy" />
+              </div>
+              <div className="col-4">
+                <img src={`${process.env.PUBLIC_URL}/images/Oisui/oisui1-2.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid d-block w-100" loading="lazy" />
+              </div>
+              <div className="col-4">
+                <img src={`${process.env.PUBLIC_URL}/images/Oisui/oisui1-3.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid d-block w-100" loading="lazy" />
+              </div>
+              <div className="col-4">
+                <img src={`${process.env.PUBLIC_URL}/images/Oisui/oisui2-1.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid d-block w-100" loading="lazy" />
+              </div>
+              <div className="col-4">
+                <img src={`${process.env.PUBLIC_URL}/images/Oisui/oisui2-2.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid d-block w-100" loading="lazy" />
+              </div>
+              <div className="col-4">
+                <img src={`${process.env.PUBLIC_URL}/images/Oisui/oisui2-3.jpg`} alt="Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー（カラーバリエーション）" className="img-fluid d-block w-100" loading="lazy" />
+              </div>
+            </div>
           </div>
         </section>
 

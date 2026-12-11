@@ -18,7 +18,7 @@ const FFF_Real = () => {
         {/* 画像 */}
         <section className="row mb-4 justify-content-center" aria-label="作品ギャラリー">
           <div className="col-12 col-md-8">
-            <video className="img-fluid small-image d-block mx-auto py-1 half-size" controls loop muted playsInline aria-label="ビートメーカーKonfigの楽曲を解析し、エフェクトが変化するビジュアライザーリール動画">
+            <video className="vertical-video" controls loop muted playsInline aria-label="ビートメーカーKonfigの楽曲を解析し、エフェクトが変化するビジュアライザーリール動画">
               <source src={`${process.env.PUBLIC_URL}/images/FFF_Reel/reel.mp4`} type="video/mp4" />
               お使いのブラウザは動画タグに対応していません。
             </video>

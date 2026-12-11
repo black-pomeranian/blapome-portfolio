@@ -1,29 +1,11 @@
 [
     {
-        "src": "/images/TurnItUp/KV.jpg",
+        "src": "/images/TurnItUp/KV.png",
         "alt": "TREKKIE TRAXからリリースされた64controll「Turn It Up」のティザー動画",
         "title": "64controll「Turn It Up」",
         "url": "/works/TurnItUp",
         "genres": [
             "Video"
-        ]
-    },
-    {
-        "src": "/images/Oisui/8722_0.jpg",
-        "alt": "西荻窪のオイシイ水餃子クラブ1周年イベントのフライヤー",
-        "title": "Oishii Suigyoza Club 1st Anniversary フライヤー",
-        "url": "/works/Oisui",
-        "genres": [
-            "Graphic"
-        ]
-    },
-    {
-        "src": "/images/VJSystemv2/vjSystem.gif",
-        "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアv.2のUI画面",
-        "title": "VJ System v.2",
-        "url": "/works/VJSystemv2",
-        "genres": [
-            "System"
         ]
     },
     {
@@ -59,6 +41,24 @@
         "alt": "ニューラルネットワークとTouchDesignerによるリアルタイム犬検出システム「Dog Detection」の検出結果画面",
         "title": "Dog Detection",
         "url": "/works/DogDetection",
+        "genres": [
+            "System"
+        ]
+    },
+    {
+        "src": "/images/Oisui/oisui1-1.jpg",
+        "alt": "西荻窪のオイシイ水餃子クラブ1周年イベントのフライヤー",
+        "title": "Oishii Suigyoza Club 1st Anniversary フライヤー",
+        "url": "/works/Oisui",
+        "genres": [
+            "Graphic"
+        ]
+    },
+    {
+        "src": "/images/VJSystemv2/vjSystem.gif",
+        "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアv.2のUI画面",
+        "title": "VJ System v.2",
+        "url": "/works/VJSystemv2",
         "genres": [
             "System"
         ]
@@ -101,13 +101,6 @@
         ]
     },
     {
-        "src": "/images/podcast/KV.png",
-        "alt": "ポッドキャスト番組「ブラックポメラニアンの犬小屋」のカバーアート",
-        "title": "ブラックポメラニアンの犬小屋",
-        "url": "/works/Podcast",
-        "genres": []
-    },
-    {
         "src": "/images/DreamFootball/KV.png",
         "alt": "PS1風ローポリグラフィックスのUnity製PKサッカーゲーム「BENE Dream Football」のキービジュアル",
         "title": "DreamFootball",
@@ -126,6 +119,13 @@
         "genres": [
             "Graphic"
         ]
+    },
+    {
+        "src": "/images/podcast/KV.png",
+        "alt": "ポッドキャスト番組「ブラックポメラニアンの犬小屋」のカバーアート",
+        "title": "ブラックポメラニアンの犬小屋",
+        "url": "/works/Podcast",
+        "genres": []
     },
     {
         "src": "/images/GenFC/GenFC1.webp",
