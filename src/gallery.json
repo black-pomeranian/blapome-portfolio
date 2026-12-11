@@ -1,0 +1,155 @@
+[
+    {
+        "id": "turnitup",
+        "type": "video",
+        "src": "/images/TurnItUp/turnitup.mp4",
+        "poster": "/images/TurnItUp/KV.png",
+        "width": 1227,
+        "height": 2181,
+        "title": "Turn It Up",
+        "year": "2026",
+        "alt": "Turn It Up の映像"
+    },
+    {
+        "id": "oisui-1-1",
+        "type": "image",
+        "src": "/images/Oisui/oisui1-1.jpg",
+        "width": 1144,
+        "height": 1430,
+        "title": "Oisui",
+        "year": "2026",
+        "alt": "Oisui のグラフィック（1）"
+    },
+    {
+        "id": "alterego",
+        "type": "image",
+        "src": "/images/ALTerEGO/front.png",
+        "width": 1280,
+        "height": 1280,
+        "title": "Kommune「ALTerEGO」",
+        "year": "2026",
+        "alt": "Kommune「ALTerEGO」のジャケットデザイン"
+    },
+    {
+        "id": "r108-flyer-1",
+        "type": "image",
+        "src": "/images/r108/r108_flyer_1203_1.png",
+        "width": 1080,
+        "height": 1440,
+        "title": "r108 × A.O.R.B",
+        "year": "2025",
+        "alt": "r108 × A.O.R.B のフライヤー"
+    },
+    {
+        "id": "spanditur-1",
+        "type": "image",
+        "src": "/images/spanditur/spanditur_1.png",
+        "width": 1919,
+        "height": 958,
+        "title": "Spanditur",
+        "year": "2026",
+        "alt": "Spanditur のビジュアル（1）"
+    },
+    {
+        "id": "oisui-2-2",
+        "type": "image",
+        "src": "/images/Oisui/oisui2-2.jpg",
+        "width": 1144,
+        "height": 1430,
+        "title": "Oisui",
+        "year": "2026",
+        "alt": "Oisui のグラフィック（4）"
+    },
+    {
+        "id": "r108-flyer-motion",
+        "type": "video",
+        "src": "/images/r108/r108_flyer_1203.mp4",
+        "poster": "/images/r108/r108_flyer_1203_2.png",
+        "width": 1080,
+        "height": 1440,
+        "title": "r108 × A.O.R.B",
+        "year": "2025",
+        "alt": "r108 × A.O.R.B の動くフライヤー"
+    },
+    {
+        "id": "sticker-dither",
+        "type": "image",
+        "src": "/images/Sticker/Sticker_dither.png",
+        "width": 1280,
+        "height": 1080,
+        "title": "Sticker",
+        "year": "2025",
+        "alt": "ディザ加工したステッカーのビジュアル"
+    },
+    {
+        "id": "fff-reel",
+        "type": "video",
+        "src": "/images/FFF_Reel/reel.mp4",
+        "poster": "/images/FFF_Reel/KV.png",
+        "width": 1280,
+        "height": 720,
+        "title": "FFF Reel",
+        "year": "2025",
+        "alt": "FFF のリール映像"
+    },
+    {
+        "id": "oisui-1-2",
+        "type": "image",
+        "src": "/images/Oisui/oisui1-2.jpg",
+        "width": 1144,
+        "height": 1430,
+        "title": "Oisui",
+        "year": "2026",
+        "alt": "Oisui のグラフィック（3）"
+    },
+    {
+        "id": "r108-invitation",
+        "type": "image",
+        "src": "/images/r108/invitation_1203.png",
+        "width": 1080,
+        "height": 1440,
+        "title": "r108 × A.O.R.B",
+        "year": "2025",
+        "alt": "r108 × A.O.R.B のインビテーション"
+    },
+    {
+        "id": "en-graphic",
+        "type": "image",
+        "src": "/images/EN/EN_graphic.png",
+        "width": 596,
+        "height": 842,
+        "title": "EN vol.2 encircle",
+        "year": "2024",
+        "alt": "EN vol.2 encircle のグラフィック"
+    },
+    {
+        "id": "spanditur-2",
+        "type": "image",
+        "src": "/images/spanditur/spanditur_2.png",
+        "width": 1918,
+        "height": 957,
+        "title": "Spanditur",
+        "year": "2026",
+        "alt": "Spanditur のビジュアル（2）"
+    },
+    {
+        "id": "oisui-2-1",
+        "type": "image",
+        "src": "/images/Oisui/oisui2-1.jpg",
+        "width": 1144,
+        "height": 1430,
+        "title": "Oisui",
+        "year": "2026",
+        "alt": "Oisui のグラフィック（2）"
+    },
+    {
+        "id": "sticker-desk",
+        "type": "image",
+        "src": "/images/Sticker/Sticker_desk.jpg",
+        "width": 960,
+        "height": 720,
+        "title": "Sticker",
+        "year": "2025",
+        "alt": "机に貼られたステッカー"
+    }
+]

@@ -28,6 +28,7 @@
     "include": [
       "/",
       "/about",
+      "/gallery",
       "/works",
       "/performance",
       "/works/TurnItUp",
