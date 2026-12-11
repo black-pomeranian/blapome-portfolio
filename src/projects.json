@@ -1,5 +1,23 @@
 [
     {
+        "src": "/images/TurnItUp/KV.jpg",
+        "alt": "スマートフォンの音量表示や天気ウィジェットが次々と現れる縦型映像「Turn It Up」",
+        "title": "Turn It Up",
+        "url": "/works/TurnItUp",
+        "genres": [
+            "Video"
+        ]
+    },
+    {
+        "src": "/images/Oisui/8722_0.jpg",
+        "alt": "Oishii Suigyoza Club 1st Anniversary DJ Event のフライヤー",
+        "title": "Oishii Suigyoza Club 1st Anniversary フライヤー",
+        "url": "/works/Oisui",
+        "genres": [
+            "Graphic"
+        ]
+    },
+    {
         "src": "/images/VJSystemv2/vjSystem.gif",
         "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアv.2のUI画面",
         "title": "VJ System v.2",

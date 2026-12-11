@@ -21,6 +21,8 @@ import FFF from "./components/Project/FFF";
 import Podcast from "./components/Project/Podcast";
 import FFFReel from "./components/Project/FFF_Reel";
 import R108 from "./components/Project/r108";
+import Oisui from "./components/Project/Oisui";
+import TurnItUp from "./components/Project/TurnItUp";
 import Sticker from "./components/Project/Sticker";
 import GOODNEWS from "./components/Project/GoodNews";
 import Portfolio2 from "./components/Project/Portfolio2";
@@ -71,6 +73,8 @@ function App() {
           <Route path="/works/Podcast" element={<><Header /><Podcast /></>}  />
           <Route path="/works/FFF_Reel" element={<><Header /><FFFReel /></>}  />
           <Route path="/works/r108" element={<><Header /><R108 /></>}  />
+          <Route path="/works/Oisui" element={<><Header /><Oisui /></>}  />
+          <Route path="/works/TurnItUp" element={<><Header /><TurnItUp /></>}  />
           <Route path="/works/Sticker" element={<><Header /><Sticker /></>}  />
           <Route path="/works/GoodNews" element={<><Header /><GOODNEWS /></>}  />
           <Route path="/works/Portfolio2" element={<><Header /><Portfolio2 /></>}  />
