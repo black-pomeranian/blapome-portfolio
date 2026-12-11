@@ -202,34 +202,79 @@ export function GalleryFlow({ limit = 15 }) {
   const items = galleryData.slice(0, limit);
   const n = items.length;
   const stageRef = useRef(null);
+  const cardRefs = useRef([]);
   // 最初は真ん中の作品を中央に
-  const target = useRef((n - 1) / 2);
-  const current = useRef((n - 1) / 2);
-  const [pos, setPos] = useState((n - 1) / 2);
+  const target = useRef(Math.round((n - 1) / 2));
+  const current = useRef(Math.round((n - 1) / 2));
+  const raf = useRef(0);
+  const [center, setCenter] = useState(Math.round((n - 1) / 2));
+  const [playIdx, setPlayIdx] = useState(-1);
   const [openIdx, setOpenIdx] = useState(-1);
   const drag = useRef(null);
 
-  // 目標位置へなめらかに寄せる
-  useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      const d = target.current - current.current;
-      if (Math.abs(d) > 0.001) {
-        current.current += d * 0.12;
-        setPos(current.current);
+  // 位置に合わせて各カードの transform を直接書き換える（毎フレーム React を再描画しないので軽い）
+  const layout = useCallback((pos) => {
+    cardRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const d = i - pos;
+      const a = Math.abs(d);
+      if (a > 6) {
+        el.style.visibility = 'hidden';
+        return;
       }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+      const s = Math.sign(d);
+      const near = Math.min(a, 1);
+      // 中央から1枚目までは大きく離し、それより外側は詰めて重ねる（中央カードの幅に対する%）
+      const x = s * (near * 46 + Math.max(a - 1, 0) * 17);
+      el.style.visibility = 'visible';
+      el.style.transform = `translate3d(${x}%, 0, ${-near * 160}px) rotateY(${-s * near * 52}deg)`;
+      el.style.zIndex = String(100 - Math.round(a * 10));
+    });
   }, []);
 
+  // 目標位置へなめらかに寄せる。止まったらループも止める
+  const run = useCallback(() => {
+    if (raf.current) return;
+    const tick = () => {
+      const d = target.current - current.current;
+      if (Math.abs(d) < 0.002) {
+        current.current = target.current;
+        layout(current.current);
+        raf.current = 0;
+        return;
+      }
+      current.current += d * 0.14;
+      layout(current.current);
+      const c = Math.round(current.current);
+      setCenter((prev) => (prev === c ? prev : c));
+      raf.current = requestAnimationFrame(tick);
+    };
+    raf.current = requestAnimationFrame(tick);
+  }, [layout]);
+
+  useEffect(() => {
+    layout(current.current);
+    return () => cancelAnimationFrame(raf.current);
+  }, [layout]);
+
+  // 中央に来て少し落ち着いてから動画を再生（流している途中は読み込まない）
+  useEffect(() => {
+    setPlayIdx(-1);
+    const t = setTimeout(() => setPlayIdx(center), 350);
+    return () => clearTimeout(t);
+  }, [center]);
+
   const clamp = (v) => Math.max(0, Math.min(n - 1, v));
+  const goTo = (v) => {
+    target.current = v;
+    run();
+  };
 
   const onMouseMove = (e) => {
     const r = stageRef.current.getBoundingClientRect();
     const t = (e.clientX - r.left) / r.width;
-    target.current = Math.round(clamp(t * (n - 1))); // 一番近い作品を中央に収める
+    const v = Math.round(clamp(t * (n - 1))); // 一番近い作品を中央に収める
+    if (v !== target.current) goTo(v);
   };
   const onTouchStart = (e) => {
     drag.current = { x: e.touches[0].clientX, start: target.current, moved: false };
@@ -238,15 +283,14 @@ export function GalleryFlow({ limit = 15 }) {
     if (!drag.current) return;
     const dx = e.touches[0].clientX - drag.current.x;
     if (Math.abs(dx) > 6) drag.current.moved = true;
-    target.current = clamp(drag.current.start - dx / 90);
+    goTo(clamp(drag.current.start - dx / 90));
   };
   const onTouchEnd = () => {
     if (!drag.current) return;
-    target.current = Math.round(target.current);
-    drag.current = null;
+    goTo(Math.round(target.current));
+    setTimeout(() => { drag.current = null; }, 0);
   };
 
-  const center = Math.round(pos);
   const close = useCallback(() => setOpenIdx(-1), []);
   const move = useCallback((d) => setOpenIdx((i) => (i < 0 ? i : (i + d + n) % n)), [n]);
 
@@ -262,32 +306,21 @@ export function GalleryFlow({ limit = 15 }) {
       >
         <ul className="gflow-track">
           {items.map((item, i) => {
-            const d = i - pos;
-            const a = Math.abs(d);
-            if (a > 6) return null;
-            const s = Math.sign(d);
-            const near = Math.min(a, 1);
-            // 中央から1枚目までは大きく離し、それより外側は詰めて重ねる
-            const x = s * (near * 46 + Math.max(a - 1, 0) * 17); // 中央カードの幅に対する%
-            const style = {
-              transform: `translateX(${x}%) translateZ(${-near * 160}px) rotateY(${-s * near * 52}deg)`,
-              zIndex: 100 - Math.round(a * 10),
-            };
             const isVideo = item.type === 'video';
             return (
-              <li key={item.id} className="gflow-card" style={style}>
+              <li key={item.id} className="gflow-card" ref={(el) => (cardRefs.current[i] = el)}>
                 <button
                   type="button"
                   className="gflow-btn"
                   onClick={() => {
                     if (drag.current && drag.current.moved) return;
                     if (i === center) setOpenIdx(i);
-                    else target.current = i;
+                    else goTo(i);
                   }}
                   aria-label={`${item.title}（${item.date || item.year}）${i === center ? 'を拡大表示' : 'を中央に表示'}`}
                 >
-                  <img src={url(isVideo ? item.poster : item.src)} alt={item.alt} loading="lazy" />
-                  {isVideo && i === center && (
+                  <img src={url(isVideo ? item.poster : item.src)} alt={item.alt} decoding="async" />
+                  {isVideo && i === playIdx && (
                     <video key={item.id} src={url(item.src)} muted loop playsInline autoPlay aria-hidden="true" />
                   )}
                 </button>

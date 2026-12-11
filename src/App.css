@@ -1357,6 +1357,8 @@ header .header-area {
   height: 100%;
   margin-left: calc(min(40vw, 520px) / -2);
   transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .gflow-btn {
   position: relative;
@@ -1391,4 +1393,110 @@ header .header-area {
 @media (max-width: 768px) {
   .gflow { height: 64vw; }
   .gflow-card { width: 64vw; margin-left: -32vw; }
+}
+
+/* ============================================================
+   TOP の Works：ファイルのタブを重ねた一覧（開いた作品だけ画像が見える）
+   ============================================================ */
+.wtabs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wtab {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.28);
+}
+.wtab:nth-child(even) {
+  background: #e4e4e4;
+}
+.wtab.is-open {
+  background: var(--paper);
+}
+.wtab-head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  height: 52px;
+  padding: 10px 16px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+}
+.wtab.is-open .wtab-head {
+  height: auto;
+  min-height: 52px;
+  padding-bottom: 8px;
+}
+.wtab-label {
+  flex: 0 0 180px;
+  padding-top: 4px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.wtab-title {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(30px, 4.6vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.wtab-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s ease;
+}
+.wtab.is-open .wtab-body {
+  grid-template-rows: 1fr;
+}
+.wtab-body-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.wtab-link {
+  position: relative;
+  display: block;
+  margin: 0 16px 16px calc(16px + 180px + 24px);
+}
+.wtab-link img {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: cover;
+}
+.wtab-more {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-family: var(--f-display);
+  font-size: 14px;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+@media (max-width: 768px) {
+  .wtab-head { height: 44px; gap: 12px; padding: 8px 12px 0; flex-direction: column; gap: 4px; }
+  .wtab.is-open .wtab-head { min-height: 44px; }
+  .wtab-label { flex: none; padding-top: 0; font-size: 11px; }
+  .wtab-title { font-size: 26px; }
+  .wtab-link { margin: 0 12px 12px; }
+}
+.wtab-head {
+  transition: transform 0.2s ease;
+}
+.wtab:not(.is-open) .wtab-head:hover {
+  transform: translateY(-4px);
+}
+.wtab-link img {
+  aspect-ratio: 16 / 9;
+}
+@media (max-width: 768px) {
+  .wtab-link img { aspect-ratio: 4 / 3; }
 }
