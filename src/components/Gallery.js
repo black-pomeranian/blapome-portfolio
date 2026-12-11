@@ -229,7 +229,7 @@ export function GalleryFlow({ limit = 15 }) {
   const onMouseMove = (e) => {
     const r = stageRef.current.getBoundingClientRect();
     const t = (e.clientX - r.left) / r.width;
-    target.current = clamp(t * (n - 1));
+    target.current = Math.round(clamp(t * (n - 1))); // 一番近い作品を中央に収める
   };
   const onTouchStart = (e) => {
     drag.current = { x: e.touches[0].clientX, start: target.current, moved: false };
