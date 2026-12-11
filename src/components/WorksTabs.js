@@ -1,46 +1,54 @@
-import React, { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import projectsData from '../projects.json';
 
-// TOP 用の Works：作品の KV を画面幅いっぱいに、ファイルのタブのように重ねた一覧
-// マウスの縦位置に合わせて、その位置の作品が自動で開く（スマホはタップで開く）
-// 開いている作品をクリックすると作品ページへ
+// TOP 用の Works：白いタブ付きフォルダ。タブにマウスを乗せると（スマホはタップで）その作品に切り替わる
+// フォルダの中の KV かタイトルをクリックすると作品ページへ
 function WorksTabs({ limit = 8 }) {
   const items = projectsData.slice(0, limit);
-  const n = items.length;
   const [open, setOpen] = useState(0);
-  const listRef = useRef(null);
-  const navigate = useNavigate();
-
-  // 帯全体の高さに対するマウスの位置で決める（開閉で並びが動いても切り替わりがぶれない）
-  const onMouseMove = (e) => {
-    const r = listRef.current.getBoundingClientRect();
-    const t = (e.clientY - r.top) / r.height;
-    const i = Math.max(0, Math.min(n - 1, Math.floor(t * n)));
-    if (i !== open) setOpen(i);
-  };
+  const p = items[open];
+  const num = (i) => String(i + 1).padStart(2, '0');
 
   return (
-    <ul className="wtabs" ref={listRef} onMouseMove={onMouseMove}>
-      {items.map((p, i) => {
-        const isOpen = i === open;
-        return (
-          <li key={p.url} className={`wtab${isOpen ? ' is-open' : ''}`} style={{ zIndex: i + 1 }}>
-            <button
-              type="button"
-              className="wtab-btn"
-              aria-expanded={isOpen}
-              aria-label={isOpen ? `${p.title} の詳細を見る` : `${p.title} を開く`}
-              onClick={() => (isOpen ? navigate(p.url) : setOpen(i))}
-              onFocus={() => setOpen(i)}
-            >
-              <img src={`${process.env.PUBLIC_URL}${p.src}`} alt={p.alt} loading="lazy" />
-              <span className="wtab-title">{p.title}</span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="wfolder">
+      <div className="wfolder-tabs" role="tablist" aria-label="Works">
+        {items.map((it, i) => (
+          <button
+            key={it.url}
+            type="button"
+            role="tab"
+            aria-selected={i === open}
+            className={`wfolder-tab${i === open ? ' is-active' : ''}`}
+            style={{ zIndex: i === open ? 20 : items.length - i }}
+            onMouseEnter={() => setOpen(i)}
+            onFocus={() => setOpen(i)}
+            onClick={() => setOpen(i)}
+          >
+            <span className="wfolder-tab-num">{num(i)}</span>
+            <span className="wfolder-tab-title">{it.title}</span>
+          </button>
+        ))}
+      </div>
+      <div className="wfolder-panel" role="tabpanel">
+        <Link to={p.url} className="wfolder-head">
+          <span>{num(open)}</span>
+          <span className="wfolder-title">{p.title}</span>
+          <span className="wfolder-more">View →</span>
+        </Link>
+        <Link to={p.url} className="wfolder-kv" aria-label={`${p.title} の詳細を見る`}>
+          {items.map((it, i) => (
+            <img
+              key={it.url}
+              src={`${process.env.PUBLIC_URL}${it.src}`}
+              alt={i === open ? it.alt : ''}
+              className={i === open ? 'is-on' : ''}
+              loading="lazy"
+            />
+          ))}
+        </Link>
+      </div>
+    </div>
   );
 }
 
