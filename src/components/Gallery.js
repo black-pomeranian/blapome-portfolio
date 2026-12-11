@@ -5,25 +5,65 @@ import GlitchCanvas from './GlitchCanvas';
 const url = (p) => (p ? `${process.env.PUBLIC_URL}${p}` : undefined);
 
 // 1枚のサムネイル。クリックで拡大表示するだけ（作品ページへのリンクはなし）
-// ホバー・フォーカス中は Works のカードと同じグリッチがかかる
+// 画像：ホバー・フォーカス中は Works のカードと同じグリッチがかかる
+// 動画：ホバー・フォーカス中はサムネイルの上で動画を再生（音なし）。動画はホバーして初めて読み込む
 function GalleryItem({ item, onOpen }) {
   const imgRef = useRef(null);
+  const videoRef = useRef(null);
   const [active, setActive] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const isVideo = item.type === 'video';
+
+  useEffect(() => {
+    if (!isVideo) return;
+    const v = videoRef.current;
+    if (!v) return;
+    if (active) {
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    } else {
+      v.pause();
+      setPlaying(false);
+    }
+  }, [active, isVideo, loaded]);
+
+  const on = () => {
+    setActive(true);
+    if (isVideo) setLoaded(true);
+  };
+  const off = () => setActive(false);
+
   return (
     <button
       type="button"
       className="gallery-item"
       onClick={onOpen}
-      onMouseEnter={() => setActive(true)}
-      onMouseLeave={() => setActive(false)}
-      onFocus={() => setActive(true)}
-      onBlur={() => setActive(false)}
+      onMouseEnter={on}
+      onMouseLeave={off}
+      onFocus={on}
+      onBlur={off}
       aria-label={`${item.title}（${item.date || item.year}）を拡大表示`}
     >
       <span className="gallery-thumb" style={{ aspectRatio: `${item.width} / ${item.height}` }}>
         <img ref={imgRef} src={url(isVideo ? item.poster : item.src)} alt={item.alt} loading="lazy" />
-        <GlitchCanvas imgRef={imgRef} active={active} />
+        {isVideo ? (
+          loaded && (
+            <video
+              ref={videoRef}
+              className={`gallery-hover-video${playing ? ' is-on' : ''}`}
+              src={url(item.src)}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              onPlaying={() => setPlaying(true)}
+              aria-hidden="true"
+            />
+          )
+        ) : (
+          <GlitchCanvas imgRef={imgRef} active={active} />
+        )}
         {isVideo && <span className="gallery-play" aria-hidden="true">▶</span>}
       </span>
     </button>

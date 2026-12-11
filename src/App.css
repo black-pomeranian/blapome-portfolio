@@ -1319,3 +1319,16 @@ header .header-area {
 .lightbox button:focus:not(:focus-visible) {
   outline: none;
 }
+/* ギャラリーの動画：ホバー中だけサムネイルの上で再生 */
+.gallery-hover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.gallery-hover-video.is-on {
+  opacity: 1;
+}
