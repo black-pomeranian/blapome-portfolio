@@ -1217,54 +1217,6 @@ header .header-area {
   :root { --g-gap: 18px; }
 }
 
-/* ---- 絞り込み ---- */
-.gallery-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 28px;
-  margin: 0 0 40px;
-}
-.gallery-filter {
-  position: relative;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  font-family: var(--f-display);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.55);
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9);
-  cursor: pointer;
-  transition: color 0.3s;
-}
-.gallery-filter::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.5s var(--g-ease);
-}
-.gallery-filter:hover {
-  color: var(--paper);
-}
-.gallery-filter.is-current {
-  color: var(--paper);
-}
-.gallery-filter.is-current::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-.gallery-filter:focus-visible {
-  outline: none;
-  color: var(--acid);
-}
-
 /* ---- 段組み（JS で左→右に振り分けた列を横に並べる） ---- */
 .gallery-grid {
   display: flex;
@@ -1407,7 +1359,9 @@ header .header-area {
   align-items: baseline;
   gap: 12px;
   padding-top: 12px;
-  text-shadow: 0 0 6px rgba(8, 8, 8, 0.9), 0 0 2px rgba(8, 8, 8, 0.9);
+  color: var(--paper);
+  /* サイト共通：文字は背景の反転色（白い縦線の上では黒、黒の上では白） */
+  mix-blend-mode: difference;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.7s ease, transform 0.9s var(--g-ease);
@@ -1430,7 +1384,7 @@ header .header-area {
   font-family: var(--f-display);
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--paper);
 }
 .gallery-card:hover .gallery-title,
 .gallery-card:focus-visible .gallery-title,

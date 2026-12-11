@@ -463,19 +463,19 @@ export function GalleryGrid({ limit, filters = false }) {
   return (
     <div className="gallery-root" ref={rootRef}>
       {filters && (
-        <div className="gallery-filters" role="group" aria-label="カテゴリで絞り込む">
+        <nav className="genre-bar" aria-label="カテゴリで絞り込む">
           {CATEGORIES.map((c) => (
             <button
               key={c}
               type="button"
-              className={`gallery-filter${c === category ? ' is-current' : ''}`}
+              className={`genre-btn${c === category ? ' is-active' : ''}`}
               aria-pressed={c === category}
               onClick={() => changeCategory(c)}
             >
               {c}
             </button>
           ))}
-        </div>
+        </nav>
       )}
 
       {/* key に絞り込みと列数を含め、切り替えるたびに並び直して現れ直す */}
@@ -498,7 +498,7 @@ export function GalleryGrid({ limit, filters = false }) {
 
 function Gallery() {
   return (
-    <main className="container gallery">
+    <main className="container project-index gallery">
       {/* 視覚には表示されないページ見出し（検索エンジン・AI・スクリーンリーダー向け） */}
       <h1 className="visually-hidden">Gallery — Black Pomeranian のビジュアルワーク（フライヤー・ジャケット・グラフィック・映像）</h1>
       <GalleryGrid filters />
