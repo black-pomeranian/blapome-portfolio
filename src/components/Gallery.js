@@ -117,15 +117,36 @@ export function GalleryGrid({ limit }) {
     [items.length]
   );
 
+  // 列の数（PC 3列、1024px以下 2列）
+  const [cols, setCols] = useState(3);
+  useEffect(() => {
+    const update = () => setCols(window.innerWidth <= 1024 ? 2 : 3);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  // 左から右へ新しい順に見えるよう、先頭から順に「いちばん短い列」へ積む
+  const columns = Array.from({ length: cols }, () => ({ h: 0, list: [] }));
+  items.forEach((item, i) => {
+    const col = columns.reduce((a, b) => (b.h < a.h ? b : a));
+    col.list.push(i);
+    col.h += item.height / item.width;
+  });
+
   return (
     <>
-      <ul className="gallery-grid">
-        {items.map((item, i) => (
-          <li key={item.id} className="gallery-cell">
-            <GalleryItem item={item} onOpen={() => setOpenIdx(i)} />
-          </li>
+      <div className="gallery-grid">
+        {columns.map((col, c) => (
+          <ul key={c} className="gallery-col">
+            {col.list.map((i) => (
+              <li key={items[i].id} className="gallery-cell">
+                <GalleryItem item={items[i]} onOpen={() => setOpenIdx(i)} />
+              </li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
       {openIdx >= 0 && <Lightbox items={items} index={openIdx} onClose={close} onMove={move} />}
     </>
   );

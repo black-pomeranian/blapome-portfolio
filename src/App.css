@@ -1206,14 +1206,18 @@ header .header-area {
   padding-bottom: 120px;
 }
 .gallery-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.gallery-col {
+  flex: 1 1 0;
+  min-width: 0;
   list-style: none;
   padding: 0;
   margin: 0;
-  columns: 3;
-  column-gap: 24px;
 }
 .gallery-cell {
-  break-inside: avoid;
   margin-bottom: 24px;
 }
 .gallery-item {
@@ -1246,12 +1250,9 @@ header .header-area {
   mix-blend-mode: difference;
   pointer-events: none;
 }
-@media (max-width: 1024px) {
-  .gallery-grid { columns: 2; }
-}
 @media (max-width: 768px) {
   .App .gallery-page { padding-top: 60px; }
-  .gallery-grid { column-gap: 12px; }
+  .gallery-grid { gap: 12px; }
   .gallery-cell { margin-bottom: 12px; }
 }
 
