@@ -16,7 +16,7 @@ const Header = () => {
               <NavLink to="/about" className="header-link">About</NavLink>
             </li>
             <li>
-              <NavLink to="/project" className="header-link">Project</NavLink>
+              <NavLink to="/works" className="header-link">Works</NavLink>
             </li>
             <li>
               <NavLink to="/performance" className="header-link">Performance</NavLink>

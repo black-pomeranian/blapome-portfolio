@@ -901,30 +901,11 @@ h1.project-title {
 /* ============================================================
    Image integration（画像を背景になじませる）
    ============================================================ */
-/* 通常時：モノクロ＋背景と同じ縦線スクリーンで、白黒のオプアートと同じ素材感にする。
-   ホバー（スマホでは画面中央に来たカード）でスクリーンが抜けて色が戻る */
-.image-overlay::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, rgba(8, 8, 8, 0.45) 0 1px, transparent 1px 4px);
-}
-.card-aspect-ratio img {
-  filter: grayscale(1) contrast(1.15) brightness(0.8);
-}
-.project-card:hover .image-overlay::before,
-.project-card.is-active .image-overlay::before {
-  opacity: 0;
-}
-.project-card:hover .card-aspect-ratio img,
-.project-card.is-active .card-aspect-ratio img {
-  filter: none;
-}
+/* 作品画像は最初からカラー。選択時は GlitchCanvas のグリッチがかかる */
 .project-card.is-active .project-title,
 .project-card.is-active .project-index {
   color: var(--acid);
 }
-
 
 /* ============================================================
    上部メニュー：細い黒帯にロゴと項目を均等配置（ポスター風）

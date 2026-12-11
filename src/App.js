@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, Navigate, useParams } from "react-router-dom";
 import "./App.css";
 import Header from "./components/Header";
 import NoHeaderLayout from "./components/NoHeaderLayout"; // 新しいレイアウトコンポーネントをインポート
@@ -36,6 +36,12 @@ const SiteBackground = () => {
   return <P5Background />;
 };
 
+// 旧URL /Project/<作品名>（/project/... も）を /works/<作品名> に転送する
+function LegacyProjectRedirect() {
+  const { '*': rest } = useParams();
+  return <Navigate to={`/works/${rest || ''}`} replace />;
+}
+
 function App() {
   return (
     <Router>
@@ -45,29 +51,32 @@ function App() {
           <Route path="/" element={<><Header /><HomePage /></>} />
           <Route path="/about" element={<><Header /><About /></>} />
           <Route path="/performance" element={<><Header /><Performance /></>} />
-          <Route path="/project" element={<><Header /><Project /></>} />
-          <Route path="/Project/ProjectTemplate" element={<><Header /><ProjectTemplate /></>} />
+          <Route path="/works" element={<><Header /><Project /></>} />
+          <Route path="/works/ProjectTemplate" element={<><Header /><ProjectTemplate /></>} />
           
-          <Route path="/Project/Portfolio" element={<><Header /><Portfolio /></>} />
-          <Route path="/Project/VJSystem" element={<><Header /><VJSystem /></>} />
-          <Route path="/Project/LieofMemories" element={<><Header /><LieofMemories /></>} />
-          <Route path="/Project/AudioVisualBattleSystem" element={<><Header /><AudioVisualBattleSystem /></>} />
-          <Route path="/Project/EN" element={<><Header /><EN /></>} />
-          <Route path="/Project/GenFC" element={<><Header /><GenFC /></>} />
-          <Route path="/Project/DogDetection" element={<><Header /><DogDetection /></>} />
-          <Route path="/Project/Spanditur" element={<><Header /><Spanditur /></>} />
-          <Route path="/Project/AlterEgo" element={<><Header /><AlterEgo /></>} />
-          <Route path="/Project/VJSystemv2" element={<><Header /><VJSystemv2 /></>} />
-          <Route path="/Project/DreamFootball" element={<><Header /><DreamFootball /></>} />
-          <Route path="/Project/DOM-VJ" element={<><Header /><DOMVJ /></>} />
-          <Route path="/Project/DreamFootball/game" element={<NoHeaderLayout><DreamFootballGame /></NoHeaderLayout>} />
-          <Route path="/Project/FFF" element={<><Header /><FFF /></>}  />
-          <Route path="/Project/Podcast" element={<><Header /><Podcast /></>}  />
-          <Route path="/Project/FFF_Reel" element={<><Header /><FFFReel /></>}  />
-          <Route path="/Project/r108" element={<><Header /><R108 /></>}  />
-          <Route path="/Project/Sticker" element={<><Header /><Sticker /></>}  />
-          <Route path="/Project/GoodNews" element={<><Header /><GOODNEWS /></>}  />
-          <Route path="/Project/Portfolio2" element={<><Header /><Portfolio2 /></>}  />
+          <Route path="/works/Portfolio" element={<><Header /><Portfolio /></>} />
+          <Route path="/works/VJSystem" element={<><Header /><VJSystem /></>} />
+          <Route path="/works/LieofMemories" element={<><Header /><LieofMemories /></>} />
+          <Route path="/works/AudioVisualBattleSystem" element={<><Header /><AudioVisualBattleSystem /></>} />
+          <Route path="/works/EN" element={<><Header /><EN /></>} />
+          <Route path="/works/GenFC" element={<><Header /><GenFC /></>} />
+          <Route path="/works/DogDetection" element={<><Header /><DogDetection /></>} />
+          <Route path="/works/Spanditur" element={<><Header /><Spanditur /></>} />
+          <Route path="/works/AlterEgo" element={<><Header /><AlterEgo /></>} />
+          <Route path="/works/VJSystemv2" element={<><Header /><VJSystemv2 /></>} />
+          <Route path="/works/DreamFootball" element={<><Header /><DreamFootball /></>} />
+          <Route path="/works/DOM-VJ" element={<><Header /><DOMVJ /></>} />
+          <Route path="/works/DreamFootball/game" element={<NoHeaderLayout><DreamFootballGame /></NoHeaderLayout>} />
+          <Route path="/works/FFF" element={<><Header /><FFF /></>}  />
+          <Route path="/works/Podcast" element={<><Header /><Podcast /></>}  />
+          <Route path="/works/FFF_Reel" element={<><Header /><FFFReel /></>}  />
+          <Route path="/works/r108" element={<><Header /><R108 /></>}  />
+          <Route path="/works/Sticker" element={<><Header /><Sticker /></>}  />
+          <Route path="/works/GoodNews" element={<><Header /><GOODNEWS /></>}  />
+          <Route path="/works/Portfolio2" element={<><Header /><Portfolio2 /></>}  />
+          {/* 旧URL（/project, /Project/...）は /works へ転送 */}
+          <Route path="/project" element={<Navigate to="/works" replace />} />
+          <Route path="/project/*" element={<LegacyProjectRedirect />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

@@ -3,7 +3,7 @@
         "src": "/images/VJSystemv2/vjSystem.gif",
         "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアv.2のUI画面",
         "title": "VJ System v.2",
-        "url": "/Project/VJSystemv2",
+        "url": "/works/VJSystemv2",
         "genres": [
             "System"
         ]
@@ -12,7 +12,7 @@
         "src": "/images/ALTerEGO/front.png",
         "alt": "Kommune 「ALTerEGO」ジャケットのデザイン",
         "title": "Kommune 「ALTerEGO」ジャケット",
-        "url": "/Project/AlterEgo",
+        "url": "/works/AlterEgo",
         "genres": [
             "Graphic"
         ]
@@ -21,7 +21,7 @@
         "src": "/images/spanditur/spanditur_1.png",
         "alt": "Spanditur",
         "title": "Spanditur",
-        "url": "/Project/Spanditur",
+        "url": "/works/Spanditur",
         "genres": [
             "System"
         ]
@@ -30,7 +30,7 @@
         "src": "/images/DOM-VJ/KV.jpg",
         "alt": "音楽に合わせてWebサイトのDOM要素が踊るChrome拡張「DOM-VJ」のキービジュアル",
         "title": "DOM-VJ",
-        "url": "/Project/DOM-VJ",
+        "url": "/works/DOM-VJ",
         "genres": [
             "Web",
             "System"
@@ -40,7 +40,7 @@
         "src": "/images/DogDetection/DogDetection.png",
         "alt": "ニューラルネットワークとTouchDesignerによるリアルタイム犬検出システム「Dog Detection」の検出結果画面",
         "title": "Dog Detection",
-        "url": "/Project/DogDetection",
+        "url": "/works/DogDetection",
         "genres": [
             "System"
         ]
@@ -49,7 +49,7 @@
         "src": "/images/Portfolio2/KV.png",
         "alt": "p5.js製の動く黒い影を背景にしたポートフォリオWebサイト更新のキービジュアル",
         "title": "Webサイトの更新",
-        "url": "/Project/Portfolio2",
+        "url": "/works/Portfolio2",
         "genres": [
             "Web"
         ]
@@ -58,7 +58,7 @@
         "src": "/images/r108/KV.png",
         "alt": "中目黒HVENのイベント「r108×A.O.R.B」向けに制作した90年代クラブフライヤー風の動画フライヤー",
         "title": "r108×A.O.R.B フライヤー",
-        "url": "/Project/r108",
+        "url": "/works/r108",
         "genres": [
             "Graphic",
             "Video"
@@ -68,7 +68,7 @@
         "src": "/images/Sticker/KV.png",
         "alt": "名刺代わりにも使えるBlack Pomeranianオリジナルステッカーのデザイン",
         "title": "ブラックポメラニアン ステッカー",
-        "url": "/Project/Sticker",
+        "url": "/works/Sticker",
         "genres": [
             "Graphic"
         ]
@@ -77,7 +77,7 @@
         "src": "/images/FFF_Reel/KV.png",
         "alt": "楽曲解析でエフェクトが変化する5 FEET FARMビジュアライザーリール動画のキービジュアル",
         "title": "5 FEET FARM リール動画",
-        "url": "/Project/FFF_Reel",
+        "url": "/works/FFF_Reel",
         "genres": [
             "Video"
         ]
@@ -86,14 +86,14 @@
         "src": "/images/podcast/KV.png",
         "alt": "ポッドキャスト番組「ブラックポメラニアンの犬小屋」のカバーアート",
         "title": "ブラックポメラニアンの犬小屋",
-        "url": "/Project/Podcast",
+        "url": "/works/Podcast",
         "genres": []
     },
     {
         "src": "/images/DreamFootball/KV.png",
         "alt": "PS1風ローポリグラフィックスのUnity製PKサッカーゲーム「BENE Dream Football」のキービジュアル",
         "title": "DreamFootball",
-        "url": "/Project/DreamFootball",
+        "url": "/works/DreamFootball",
         "genres": [
             "Installation",
             "System",
@@ -104,7 +104,7 @@
         "src": "/images/FFF/FFF.png",
         "alt": "檻をモチーフにクロム質感を付与したクリエイティブコレクティブ「5 FEET FARM」のロゴデザイン",
         "title": "5 FEET FARM",
-        "url": "/Project/FFF",
+        "url": "/works/FFF",
         "genres": [
             "Graphic"
         ]
@@ -113,7 +113,7 @@
         "src": "/images/GenFC/GenFC1.webp",
         "alt": "ジェネラティブな手続きで柄が変化するサッカーユニフォーム「GenFC」",
         "title": "GenFC",
-        "url": "/Project/GenFC",
+        "url": "/works/GenFC",
         "genres": [
             "Graphic",
             "Video"
@@ -123,7 +123,7 @@
         "src": "/images/EN/EN_main.png",
         "alt": "自主開催DJパーティ「EN」の円の連なりを象ったメインビジュアル",
         "title": "EN",
-        "url": "/Project/EN",
+        "url": "/works/EN",
         "genres": [
             "Graphic"
         ]
@@ -132,7 +132,7 @@
         "src": "/images/LieofMemories/logo.jpg",
         "alt": "Stable DiffusionとLoRAで生成した画像を用いた対戦型カードゲーム「Lie of Memories」のロゴ",
         "title": "Lie of Memories",
-        "url": "/Project/LieofMemories",
+        "url": "/works/LieofMemories",
         "genres": [
             "Graphic"
         ]
@@ -141,7 +141,7 @@
         "src": "/images/VJSystem/UI.webp",
         "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアのUI画面",
         "title": "VJ System",
-        "url": "/Project/VJSystem",
+        "url": "/works/VJSystem",
         "genres": [
             "System"
         ]
@@ -150,7 +150,7 @@
         "src": "/images/Portfolio/site.png",
         "alt": "Black PomeranianポートフォリオWebサイト初期バージョンのスクリーンショット",
         "title": "Webサイト",
-        "url": "/Project/Portfolio",
+        "url": "/works/Portfolio",
         "genres": [
             "Web"
         ]

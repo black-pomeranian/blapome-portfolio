@@ -1,0 +1,4 @@
+/project /works 301
+/Project /works 301
+/project/* /works/:splat 301
+/Project/* /works/:splat 301

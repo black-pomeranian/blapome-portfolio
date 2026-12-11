@@ -19,7 +19,7 @@ const AudioVisualBattleSystem = () => {
         <section className="row mb-4 justify-content-center" aria-label="作品ギャラリー">
           <div className="col-12 col-md-8">
             <video controls src={`${process.env.PUBLIC_URL}/images/DreamFootball/bene-game.mp4`} aria-label="BENE Dream Football（PS1風グラフィックスのUnity製PKゲーム）のプレイ動画" className="img-fluid py-1" />
-            <Link to="/Project/DreamFootball/game" className="header-link" aria-label="ブラウザでBENE Dream Footballをプレイする">Play</Link>
+            <Link to="/works/DreamFootball/game" className="header-link" aria-label="ブラウザでBENE Dream Footballをプレイする">Play</Link>
           </div>
         </section>
         {/* 説明 */}
