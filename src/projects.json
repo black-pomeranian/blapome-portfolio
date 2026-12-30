@@ -1,7 +1,7 @@
 [
     {
         "src": "/images/DYEDSUIT/KV.jpg",
-        "alt": "KENTACATS「DYED SUIT」のティザー動画",
+        "alt": "KENTACATS「DYED SUIT」のティザー動画。DYED SUITの文字",
         "title": "KENTACATS「DYED SUIT」",
         "url": "/works/DYEDSUIT",
         "genres": [
@@ -9,8 +9,8 @@
         ]
     },
     {
-        "src": "/images/LogoMotion/KV.jpg",
-        "alt": "Logo Motionで作成したキネティックタイポグラフィ",
+        "src": "/images/LogoMotion/app-ui.jpg",
+        "alt": "Logo Motionエディタの画面",
         "title": "Logo Motion",
         "url": "/works/LogoMotion",
         "genres": [
