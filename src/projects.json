@@ -1,5 +1,43 @@
 [
     {
+        "src": "/images/DYEDSUIT/KV.jpg",
+        "alt": "KENTACATS「DYED SUIT」のティザー動画",
+        "title": "KENTACATS「DYED SUIT」",
+        "url": "/works/DYEDSUIT",
+        "genres": [
+            "Video"
+        ]
+    },
+    {
+        "src": "/images/LogoMotion/KV.jpg",
+        "alt": "Logo Motionで作成したキネティックタイポグラフィ",
+        "title": "Logo Motion",
+        "url": "/works/LogoMotion",
+        "genres": [
+            "System"
+        ]
+    },
+    {
+        "src": "/images/ContextApp/KV.png",
+        "alt": "context-appのアイコン",
+        "title": "context-app",
+        "url": "/works/ContextApp",
+        "genres": [
+            "System",
+            "Web"
+        ]
+    },
+    {
+        "src": "/images/Nemu/banner.jpg",
+        "alt": "Nemuのチャンネルバナー",
+        "title": "Nemu",
+        "url": "/works/Nemu",
+        "genres": [
+            "Video",
+            "System"
+        ]
+    },
+    {
         "src": "/images/TurnItUp/KV.png",
         "alt": "TREKKIE TRAXからリリースされた64controll「Turn It Up」のティザー動画",
         "title": "64controll「Turn It Up」",
