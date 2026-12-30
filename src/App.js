@@ -24,6 +24,10 @@ import FFFReel from "./components/Project/FFF_Reel";
 import R108 from "./components/Project/r108";
 import Oisui from "./components/Project/Oisui";
 import TurnItUp from "./components/Project/TurnItUp";
+import DYEDSUIT from "./components/Project/DYEDSUIT";
+import LogoMotion from "./components/Project/LogoMotion";
+import ContextApp from "./components/Project/ContextApp";
+import Nemu from "./components/Project/Nemu";
 import Sticker from "./components/Project/Sticker";
 import GOODNEWS from "./components/Project/GoodNews";
 import Portfolio2 from "./components/Project/Portfolio2";
@@ -77,6 +81,10 @@ function App() {
           <Route path="/works/r108" element={<><Header /><R108 /></>}  />
           <Route path="/works/Oisui" element={<><Header /><Oisui /></>}  />
           <Route path="/works/TurnItUp" element={<><Header /><TurnItUp /></>}  />
+          <Route path="/works/DYEDSUIT" element={<><Header /><DYEDSUIT /></>}  />
+          <Route path="/works/LogoMotion" element={<><Header /><LogoMotion /></>}  />
+          <Route path="/works/ContextApp" element={<><Header /><ContextApp /></>}  />
+          <Route path="/works/Nemu" element={<><Header /><Nemu /></>}  />
           <Route path="/works/Sticker" element={<><Header /><Sticker /></>}  />
           <Route path="/works/GoodNews" element={<><Header /><GOODNEWS /></>}  />
           <Route path="/works/Portfolio2" element={<><Header /><Portfolio2 /></>}  />
