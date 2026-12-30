@@ -1,9 +1,21 @@
 import React from 'react';
 
 const data = [
+  {
+    year: "2027",
+    achievements: [
+      { role: "VJ", date: "01.23", title: "PLAYGROUND vol.13", location: "青山蜂" },
+    ],
+  },
     {
     year: "2026",
     achievements: [
+      { role: "VJ", date: "12.28", title: "YEAR END PARTY", location: "FIL" },
+      { role: "VJ", date: "12.26", title: "EN_CHUNT", location: "Re:Color" },
+      { role: "VJ", date: "11.27", title: "REBEL RAMEN sponsored by BYREDO", location: "渋谷PARCO" },
+      { role: "DJ", date: "11.20", title: "Moooood vol.8", location: "渋谷ROOTS" },
+      { role: "DJ", date: "09.12", title: "POOL", location: "KAPPA酒場" },
+      { role: "DJ", date: "09.12", title: "Moooood vol.7", location: "渋谷ROOTS" },
       { role: "VJ", date: "08.29", title: "Kurama", location: "FORESTLIMIT" },
       { role: "DJ", date: "08.28", title: "Pulse Spectrum", location: "Ambience大森" },
       { role: "DJ", date: "08.22", title: "Devotion", location: "青山蜂" },
