@@ -1282,14 +1282,6 @@ header .header-area {
   width: auto;
   height: auto;
 }
-.lightbox-caption {
-  display: flex;
-  gap: 16px;
-  margin-top: 12px;
-  font-family: var(--f-display);
-  font-size: 14px;
-  color: var(--paper);
-}
 .lightbox-close,
 .lightbox-nav {
   position: absolute;

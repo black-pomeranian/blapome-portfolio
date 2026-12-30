@@ -136,10 +136,6 @@ function Lightbox({ items, index, onClose, onMove }) {
         ) : (
           <img key={item.id} src={url(item.src)} alt={item.alt} className="lightbox-media" />
         )}
-        <figcaption className="lightbox-caption">
-          <span>{item.title}</span>
-          <span>{item.date || item.year}</span>
-        </figcaption>
       </figure>
     </div>
   );
