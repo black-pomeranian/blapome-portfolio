@@ -16,6 +16,7 @@ const LogoMotion = () => {
         {/* 動画 */}
         <section className="row mb-4 justify-content-center" aria-label="作品ギャラリー">
           <div className="col-12 col-md-8">
+            <img src={`${process.env.PUBLIC_URL}/images/LogoMotion/app-ui.jpg`} alt="Logo Motionエディタの画面。レイヤー一覧、プレビュー、タイムラインとキーフレーム" className="img-fluid d-block mx-auto py-1" />
             <video className="vertical-video" controls loop muted playsInline preload="metadata" poster={`${process.env.PUBLIC_URL}/images/LogoMotion/kinetic.jpg`} aria-label="Logo Motionで作成したキネティックタイポグラフィの作例">
               <source src={`${process.env.PUBLIC_URL}/images/LogoMotion/kinetic.mp4`} type="video/mp4" />
               お使いのブラウザは動画タグに対応していません。

@@ -28,16 +28,6 @@
         ]
     },
     {
-        "src": "/images/Nemu/banner.jpg",
-        "alt": "Nemuのチャンネルバナー",
-        "title": "Nemu",
-        "url": "/works/Nemu",
-        "genres": [
-            "Video",
-            "System"
-        ]
-    },
-    {
         "src": "/images/TurnItUp/KV.png",
         "alt": "TREKKIE TRAXからリリースされた64controll「Turn It Up」のティザー動画",
         "title": "64controll「Turn It Up」",
@@ -93,8 +83,8 @@
         ]
     },
     {
-        "src": "/images/VJSystemv2/vjSystem.gif",
-        "alt": "音響解析リアルタイムレンダリングを行う自作VJソフトウェアv.2のUI画面",
+        "src": "/images/VJSystemv2/app-ui.jpg",
+        "alt": "自作VJソフトウェアの操作画面。クリップグリッドと映像プレビュー",
         "title": "VJ System v.2",
         "url": "/works/VJSystemv2",
         "genres": [
