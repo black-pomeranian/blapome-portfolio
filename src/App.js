@@ -27,7 +27,6 @@ import TurnItUp from "./components/Project/TurnItUp";
 import DYEDSUIT from "./components/Project/DYEDSUIT";
 import LogoMotion from "./components/Project/LogoMotion";
 import ContextApp from "./components/Project/ContextApp";
-import Nemu from "./components/Project/Nemu";
 import Sticker from "./components/Project/Sticker";
 import GOODNEWS from "./components/Project/GoodNews";
 import Portfolio2 from "./components/Project/Portfolio2";
@@ -84,7 +83,6 @@ function App() {
           <Route path="/works/DYEDSUIT" element={<><Header /><DYEDSUIT /></>}  />
           <Route path="/works/LogoMotion" element={<><Header /><LogoMotion /></>}  />
           <Route path="/works/ContextApp" element={<><Header /><ContextApp /></>}  />
-          <Route path="/works/Nemu" element={<><Header /><Nemu /></>}  />
           <Route path="/works/Sticker" element={<><Header /><Sticker /></>}  />
           <Route path="/works/GoodNews" element={<><Header /><GOODNEWS /></>}  />
           <Route path="/works/Portfolio2" element={<><Header /><Portfolio2 /></>}  />
